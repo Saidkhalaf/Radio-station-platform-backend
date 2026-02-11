@@ -33,7 +33,7 @@ build/
 .supabase/
 supabase/.temp/
 supabase/.branches/
-supabase/.functions/
+supabase/.logs/
 
 -- Directus
 directus/uploads/
