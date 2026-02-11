@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  directus:
+    image: directus/directus:latest
+    container_name: directus
+    ports:
+      - "8055:8055"
+    env_file:
+      - .env
+    environment:
+      KEY: ${DIRECTUS_KEY}
+      SECRET: ${DIRECTUS_SECRET}
+      ADMIN_EMAIL: ${DIRECTUS_ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${DIRECTUS_ADMIN_PASSWORD}
+      DB_CLIENT: "pg"
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_DATABASE: ${DB_DATABASE}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DIRECTUS_SCHEMA_PATH: "/directus/schema.yaml"
+    depends_on:
+      - directus_db
+    volumes:
+      - ./directus/uploads:/directus/uploads
+      - ./directus/schema.yaml:/directus/schema.yaml
+
+  directus_db:
+    image: postgres:15
+    container_name: directus_db
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - directus_db_data:/var/lib/postgresql/data
+
+volumes:
+  directus_db_data:
