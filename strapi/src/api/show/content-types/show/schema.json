@@ -10,5 +10,10 @@
     "draftAndPublish": true
   },
   "pluginOptions": {},
-  "attributes": {}
+  "attributes": {
+    "Title": {
+      "type": "string",
+      "required": true
+    }
+  }
 }
