@@ -43,14 +43,19 @@ build/
 # ----------------------------
 # Strapi
 # ----------------------------
-.build/
-.cache/
-public/uploads/
-.tmp/
+strapi/.strapi/
+strapi/.strapi-updater.json
+strapi/.strapi-cloud.json
+strapi/license.txt
+strapi/public/uploads/
+strapi/.cache/
+strapi/.tmp/
+strapi/dist/
+strapi/build/
 
 # If using TypeScript
-build/
 types/
+.tsbuildinfo
 
 # ----------------------------
 # Supabase
