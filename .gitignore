@@ -1,53 +1,79 @@
--- IntelliJ
+# ----------------------------
+# IntelliJ
+# ----------------------------
 .idea/
 *.iws
 *.iml
 *.ipr
 out/
 
--- OS
+# ----------------------------
+# OS
+# ----------------------------
 .DS_Store
 Thumbs.db
 
--- Environment
+# ----------------------------
+# Environment
+# ----------------------------
 .env
 .env.local
 .env.*.local
 .env.development
 .env.production
 
--- Logs
+# ----------------------------
+# Logs
+# ----------------------------
 *.log
 logs/
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
 
--- Node
+# ----------------------------
+# Node / Build
+# ----------------------------
 node_modules/
 dist/
 build/
 .cache/
+.tmp/
 
--- Supabase
+# ----------------------------
+# Strapi
+# ----------------------------
+.build/
+.cache/
+public/uploads/
+.tmp/
+
+# If using TypeScript
+build/
+types/
+
+# ----------------------------
+# Supabase
+# ----------------------------
 .supabase/
 supabase/.temp/
 supabase/.branches/
 supabase/.logs/
 
--- Directus
-directus/uploads/
-directus/.cache/
-directus/extensions/dist/
-
--- Stripe
+# ----------------------------
+# Stripe
+# ----------------------------
 .stripe/
 stripe.log
 
--- Docker
+# ----------------------------
+# Docker
+# ----------------------------
 docker-data/
 *.pid
 *.seed
 
--- Coverage
+# ----------------------------
+# Coverage
+# ----------------------------
 coverage/
