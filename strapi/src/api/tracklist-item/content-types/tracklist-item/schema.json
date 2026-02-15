@@ -1,0 +1,57 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tracklist_items",
+  "info": {
+    "singularName": "tracklist-item",
+    "pluralName": "tracklist-items",
+    "displayName": "TracklistItem"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Order": {
+      "type": "integer",
+      "required": true
+    },
+    "Title": {
+      "type": "string",
+      "required": true
+    },
+    "Artist": {
+      "type": "string",
+      "required": true
+    },
+    "Album": {
+      "type": "string",
+      "required": true
+    },
+    "Player": {
+      "type": "integer",
+      "required": true
+    },
+    "Source": {
+      "type": "string",
+      "required": true
+    },
+    "Started": {
+      "type": "datetime",
+      "required": true
+    },
+    "Stopped": {
+      "type": "datetime",
+      "required": true
+    },
+    "PlayTime": {
+      "type": "integer",
+      "required": true
+    },
+    "track_id": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::track.track",
+      "inversedBy": "tracklist_items"
+    }
+  }
+}

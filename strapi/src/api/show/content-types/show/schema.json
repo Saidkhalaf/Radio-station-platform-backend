@@ -23,7 +23,7 @@
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::episode.episode",
-      "mappedBy": "show"
+      "mappedBy": "showId"
     },
     "ImageUrl": {
       "type": "media",
@@ -45,6 +45,17 @@
       "type": "boolean",
       "required": true,
       "default": false
+    },
+    "tracks": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::track.track"
+    },
+    "show_tags": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::show-tag.show-tag",
+      "mappedBy": "show_id"
     }
   }
 }
