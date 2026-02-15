@@ -64,6 +64,9 @@ types/
 supabase/.temp/
 supabase/.branches/
 supabase/.logs/
+supabase/.env.keys
+supabase/.env.local
+supabase/.env.*.local
 
 # ----------------------------
 # Stripe
