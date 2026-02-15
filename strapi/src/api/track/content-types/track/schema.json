@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tracks",
+  "info": {
+    "singularName": "track",
+    "pluralName": "tracks",
+    "displayName": "Track"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Title": {
+      "type": "string",
+      "required": true
+    },
+    "episode_id": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::episode.episode",
+      "inversedBy": "track_id"
+    },
+    "tracklist_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::tracklist-item.tracklist-item",
+      "mappedBy": "track_id"
+    }
+  }
+}

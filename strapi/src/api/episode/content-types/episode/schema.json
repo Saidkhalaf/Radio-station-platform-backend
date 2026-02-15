@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "episodes",
+  "info": {
+    "singularName": "episode",
+    "pluralName": "episodes",
+    "displayName": "Episode"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Title": {
+      "type": "string"
+    },
+    "showId": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::show.show",
+      "inversedBy": "episodes"
+    },
+    "track_id": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::track.track",
+      "mappedBy": "episode_id"
+    }
+  }
+}

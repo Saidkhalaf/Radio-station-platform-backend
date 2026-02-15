@@ -18,6 +18,44 @@
     "Description": {
       "type": "text",
       "required": true
+    },
+    "episodes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::episode.episode",
+      "mappedBy": "showId"
+    },
+    "ImageUrl": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "Start": {
+      "type": "datetime"
+    },
+    "Ends": {
+      "type": "datetime"
+    },
+    "BublishStatus": {
+      "type": "boolean",
+      "required": true,
+      "default": false
+    },
+    "tracks": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::track.track"
+    },
+    "show_tags": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::show-tag.show-tag",
+      "mappedBy": "show_id"
     }
   }
 }
