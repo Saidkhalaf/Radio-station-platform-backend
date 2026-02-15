@@ -18,6 +18,33 @@
     "Description": {
       "type": "text",
       "required": true
+    },
+    "episodes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::episode.episode",
+      "mappedBy": "show"
+    },
+    "ImageUrl": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "Start": {
+      "type": "datetime"
+    },
+    "Ends": {
+      "type": "datetime"
+    },
+    "BublishStatus": {
+      "type": "boolean",
+      "required": true,
+      "default": false
     }
   }
 }
