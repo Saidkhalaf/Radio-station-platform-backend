@@ -2,7 +2,7 @@
 
 
 ### Database Schema
-**Migration**: `20260216160148_allow_anonymous_donations.sql`
+**Migration**: `20260216160148_003_allow_anonymous_donations.sql`
 - `userId` → nullable (for anonymous donations)
 - New columns:
   - `donor_email` - Donor's email (optional)
