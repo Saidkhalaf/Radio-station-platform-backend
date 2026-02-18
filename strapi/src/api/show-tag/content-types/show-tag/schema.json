@@ -10,18 +10,5 @@
     "draftAndPublish": true
   },
   "pluginOptions": {},
-  "attributes": {
-    "show_id": {
-      "type": "relation",
-      "relation": "manyToOne",
-      "target": "api::show.show",
-      "inversedBy": "show_tags"
-    },
-    "tag_id": {
-      "type": "relation",
-      "relation": "manyToOne",
-      "target": "api::tag.tag",
-      "inversedBy": "show_tags"
-    }
-  }
+  "attributes": {}
 }

@@ -51,11 +51,11 @@
       "relation": "oneToMany",
       "target": "api::track.track"
     },
-    "show_tags": {
+    "tags": {
       "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::show-tag.show-tag",
-      "mappedBy": "show_id"
+      "relation": "manyToMany",
+      "target": "api::tag.tag",
+      "inversedBy": "shows"
     }
   }
 }
