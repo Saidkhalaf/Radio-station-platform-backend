@@ -11,14 +11,14 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "Tag": {
+    "name": {
       "type": "string"
     },
-    "show_tags": {
+    "shows": {
       "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::show-tag.show-tag",
-      "mappedBy": "tag_id"
+      "relation": "manyToMany",
+      "target": "api::show.show",
+      "mappedBy": "tags"
     }
   }
 }
