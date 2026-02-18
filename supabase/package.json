@@ -8,7 +8,13 @@
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "bootstrap:admin": "node scripts/bootstrap-admin.mjs"
+    "bootstrap:admin": "node scripts/bootstrap-admin.mjs",
+    "status": "npx --yes supabase@latest status",
+    "start": "npx --yes supabase@latest start",
+    "stop": "npx --yes supabase@latest stop",
+    "db_reset": "npx --yes supabase@latest db reset",
+    "migration:new": "npx --yes supabase@latest migration new",
+    "functions:new": "npx --yes supabase@latest function new"
   },
   "keywords": [],
   "author": "",
