@@ -13,9 +13,8 @@
 @targetUserId = e7b8ebf7-81b3-41ff-8d6e-0e40cea4b2ca
 
 
-### -------------------------------------------------
+
 ### 1) ADMIN SIGN IN
-### -------------------------------------------------
 POST {{auth}}/token?grant_type=password
 apikey: {{apikey}}
 Content-Type: application/json
@@ -30,9 +29,7 @@ Content-Type: application/json
 %}
 
 
-### -------------------------------------------------
 ### 2) POST /rpc/assign_moderator -> promote user
-### -------------------------------------------------
 POST {{rest}}/rpc/assign_moderator
 apikey: {{apikey}}
 Authorization: Bearer {{access_token}}
@@ -43,9 +40,7 @@ Content-Type: application/json
 }
 
 
-### -------------------------------------------------
 ### 3) VERIFY ROLE ASSIGNMENT
-### -------------------------------------------------
 GET {{rest}}/user_roles?userId=eq.{{targetUserId}}
 apikey: {{apikey}}
 Authorization: Bearer {{access_token}}
