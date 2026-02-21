@@ -41,11 +41,6 @@
     "Ends": {
       "type": "datetime"
     },
-    "BublishStatus": {
-      "type": "boolean",
-      "required": true,
-      "default": false
-    },
     "tracks": {
       "type": "relation",
       "relation": "oneToMany",
