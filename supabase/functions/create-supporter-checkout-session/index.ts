@@ -1,3 +1,4 @@
+// supabase/functions/create-supporter-checkout-session/index.ts
 import Stripe from "https://esm.sh/stripe@14.10.0?target=deno";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
 
@@ -20,14 +21,17 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", {
-      apiVersion: "2023-10-16",
-      httpClient: Stripe.createFetchHttpClient(),
-    });
-
+    const stripeSecretKey = Deno.env.get("STRIPE_SECRET_KEY") || "";
     const supabaseUrl = Deno.env.get("SUPABASE_URL") || "";
     const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY") || "";
     const supporterPriceId = Deno.env.get("SUPPORTER_PRICE_ID") || "";
+
+    if (!stripeSecretKey) {
+      return new Response(
+          JSON.stringify({ error: "Missing STRIPE_SECRET_KEY" }),
+          { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
 
     if (!supabaseUrl || !supabaseAnonKey) {
       return new Response(
@@ -51,7 +55,6 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Use JWT to fetch the current user (API-only, no frontend assumptions)
     const supabase = createClient(supabaseUrl, supabaseAnonKey, {
       global: { headers: { Authorization: `Bearer ${token}` } },
     });
@@ -66,7 +69,12 @@ Deno.serve(async (req) => {
 
     const userId = userData.user.id;
 
-    // API-only: still required by Stripe Checkout, can be any reachable endpoint(s)
+    const stripe = new Stripe(stripeSecretKey, {
+      apiVersion: "2023-10-16",
+      httpClient: Stripe.createFetchHttpClient(),
+    });
+
+    // API-only: Stripe Checkout still requires URLs; can be anything reachable
     const origin = req.headers.get("origin") || "http://localhost:3000";
     const successUrl = `${origin}/supporter/success?session_id={CHECKOUT_SESSION_ID}`;
     const cancelUrl = `${origin}/supporter/cancel`;
@@ -77,8 +85,9 @@ Deno.serve(async (req) => {
       line_items: [{ price: supporterPriceId, quantity: 1 }],
       success_url: successUrl,
       cancel_url: cancelUrl,
-      metadata: {
-        userId,
+      metadata: { userId },
+      subscription_data: {
+        metadata: { userId },
       },
     });
 

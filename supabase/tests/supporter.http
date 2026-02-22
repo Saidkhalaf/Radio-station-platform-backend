@@ -1,0 +1,85 @@
+# supabase/functions/supporter/supporter.http
+
+@base = http://127.0.0.1:54321/functions/v1
+@rest = http://127.0.0.1:54321/rest/v1
+@apikey = sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH
+@token = eyJhbGciOiJFUzI1NiIsImtpZCI6ImI4MTI2OWYxLTIxZDgtNGYyZS0iLi4u
+
+### ----------------------------------------
+### POST /create-supporter-checkout-session
+### Create Stripe subscription checkout
+### ----------------------------------------
+# @name create_checkout
+POST {{base}}/create-supporter-checkout-session
+apikey: {{apikey}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### Expected:
+# - Returns { sessionId, url }
+# - Open url in browser
+# - Complete Stripe checkout
+# - Stripe CLI should forward webhook event
+
+
+### ----------------------------------------
+### GET /rest/subscriptions (current user via RLS)
+### ----------------------------------------
+GET {{rest}}/subscriptions?select=*
+apikey: {{apikey}}
+Authorization: Bearer {{token}}
+Accept: application/vnd.pgrst.object+json
+
+### Expected:
+# supporter_status = ACTIVE
+# stripe_subscription_id not null
+# cancel_at_period_end = false
+
+
+### ----------------------------------------
+### GET /rest/user_roles (current user roles via RLS)
+### ----------------------------------------
+GET {{rest}}/user_roles?select=role
+apikey: {{apikey}}
+Authorization: Bearer {{token}}
+
+### Expected:
+# includes role = SUPPORTER (when subscription is ACTIVE)
+
+
+### ----------------------------------------
+### (Later) POST /supporter-cancel
+### Cancel at period end (keeps SUPPORTER until period_end)
+### ----------------------------------------
+# Uncomment when cancel endpoint exists
+#
+# POST {{base}}/supporter-cancel
+# apikey: {{apikey}}
+# Authorization: Bearer {{token}}
+# Content-Type: application/json
+#
+# {}
+#
+### Expected:
+# cancel_at_period_end = true
+# SUPPORTER role still exists (until period_end)
+# subscription remains ACTIVE
+
+
+### ----------------------------------------
+### Stripe CLI Testing (not HTTP)
+### ----------------------------------------
+# Run in terminal:
+#   stripe listen --forward-to localhost:54321/functions/v1/stripe-supporter-webhook
+#
+# After checkout:
+#   - Stripe CLI should show customer.subscription.created/updated events
+#
+# Optional tests:
+#   stripe trigger invoice.payment_failed
+#     -> expect supporter_status becomes PAST_DUE and SUPPORTER role removed
+#
+#   stripe trigger customer.subscription.deleted
+#     -> expect supporter_status becomes CANCELED and SUPPORTER role removed
