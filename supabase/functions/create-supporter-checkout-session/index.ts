@@ -27,42 +27,44 @@ Deno.serve(async (req) => {
     const supporterPriceId = Deno.env.get("SUPPORTER_PRICE_ID") || "";
 
     if (!stripeSecretKey) {
-      return new Response(
-          JSON.stringify({ error: "Missing STRIPE_SECRET_KEY" }),
-          { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-      );
+      return new Response(JSON.stringify({ error: "Missing STRIPE_SECRET_KEY" }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     if (!supabaseUrl || !supabaseAnonKey) {
-      return new Response(
-          JSON.stringify({ error: "Missing SUPABASE_URL or SUPABASE_ANON_KEY" }),
-          { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-      );
+      return new Response(JSON.stringify({ error: "Missing SUPABASE_URL or SUPABASE_ANON_KEY" }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     if (!supporterPriceId) {
-      return new Response(
-          JSON.stringify({ error: "Missing SUPPORTER_PRICE_ID" }),
-          { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-      );
+      return new Response(JSON.stringify({ error: "Missing SUPPORTER_PRICE_ID" }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     const token = getBearerToken(req);
     if (!token) {
-      return new Response(
-          JSON.stringify({ error: "Missing Authorization Bearer token" }),
-          { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-      );
+      return new Response(JSON.stringify({ error: "Missing Authorization Bearer token" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
-    const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-      global: { headers: { Authorization: `Bearer ${token}` } },
-    });
+    // IMPORTANT: In Edge Functions, pass the JWT explicitly to getUser(token)
+    const supabase = createClient(supabaseUrl, supabaseAnonKey);
+    const { data: userData, error: userErr } = await supabase.auth.getUser(token);
 
-    const { data: userData, error: userErr } = await supabase.auth.getUser();
     if (userErr || !userData?.user) {
       return new Response(
-          JSON.stringify({ error: "Unauthorized" }),
+          JSON.stringify({
+            error: "Unauthorized",
+            details: userErr?.message ?? "No user returned from Supabase Auth",
+          }),
           { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } },
       );
     }
@@ -87,19 +89,19 @@ Deno.serve(async (req) => {
       cancel_url: cancelUrl,
       metadata: { userId },
       subscription_data: {
-        metadata: { userId },
+        metadata: { userId }, // CRITICAL: ensures subscription events include userId
       },
     });
 
-    return new Response(
-        JSON.stringify({ sessionId: session.id, url: session.url }),
-        { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-    );
+    return new Response(JSON.stringify({ sessionId: session.id, url: session.url }), {
+      status: 200,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   } catch (error) {
     console.error("Error creating supporter checkout session:", error);
-    return new Response(
-        JSON.stringify({ error: error.message }),
-        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-    );
+    return new Response(JSON.stringify({ error: error.message }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   }
 });
