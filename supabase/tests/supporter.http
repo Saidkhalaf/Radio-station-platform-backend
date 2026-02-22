@@ -27,10 +27,9 @@ Content-Type: application/json
 ### ----------------------------------------
 ### GET /rest/subscriptions (current user via RLS)
 ### ----------------------------------------
-GET {{rest}}/subscriptions?select=*
+GET {{rest}}/subscriptions
 apikey: {{apikey}}
 Authorization: Bearer {{token}}
-Accept: application/vnd.pgrst.object+json
 
 ### Expected:
 # supporter_status = ACTIVE
