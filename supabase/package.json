@@ -14,7 +14,7 @@
     "stop": "npx --yes supabase@latest stop",
     "db_reset": "npx --yes supabase@latest db reset",
     "migration:new": "npx --yes supabase@latest migration new",
-    "functions:new": "npx --yes supabase@latest function new"
+    "functions:new": "npx --yes supabase@latest functions new"
   },
   "keywords": [],
   "author": "",

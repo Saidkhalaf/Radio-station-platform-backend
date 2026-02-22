@@ -1,0 +1,96 @@
+import Stripe from "https://esm.sh/stripe@14.10.0?target=deno";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
+
+function getBearerToken(req: Request): string | null {
+  const auth = req.headers.get("authorization") || req.headers.get("Authorization");
+  if (!auth) return null;
+  const parts = auth.split(" ");
+  if (parts.length !== 2 || parts[0] !== "Bearer") return null;
+  return parts[1];
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") {
+    return new Response("ok", { headers: corsHeaders });
+  }
+
+  try {
+    const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", {
+      apiVersion: "2023-10-16",
+      httpClient: Stripe.createFetchHttpClient(),
+    });
+
+    const supabaseUrl = Deno.env.get("SUPABASE_URL") || "";
+    const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY") || "";
+    const supporterPriceId = Deno.env.get("SUPPORTER_PRICE_ID") || "";
+
+    if (!supabaseUrl || !supabaseAnonKey) {
+      return new Response(
+          JSON.stringify({ error: "Missing SUPABASE_URL or SUPABASE_ANON_KEY" }),
+          { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
+
+    if (!supporterPriceId) {
+      return new Response(
+          JSON.stringify({ error: "Missing SUPPORTER_PRICE_ID" }),
+          { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
+
+    const token = getBearerToken(req);
+    if (!token) {
+      return new Response(
+          JSON.stringify({ error: "Missing Authorization Bearer token" }),
+          { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
+
+    // Use JWT to fetch the current user (API-only, no frontend assumptions)
+    const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+      global: { headers: { Authorization: `Bearer ${token}` } },
+    });
+
+    const { data: userData, error: userErr } = await supabase.auth.getUser();
+    if (userErr || !userData?.user) {
+      return new Response(
+          JSON.stringify({ error: "Unauthorized" }),
+          { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
+
+    const userId = userData.user.id;
+
+    // API-only: still required by Stripe Checkout, can be any reachable endpoint(s)
+    const origin = req.headers.get("origin") || "http://localhost:3000";
+    const successUrl = `${origin}/supporter/success?session_id={CHECKOUT_SESSION_ID}`;
+    const cancelUrl = `${origin}/supporter/cancel`;
+
+    const session = await stripe.checkout.sessions.create({
+      mode: "subscription",
+      payment_method_types: ["card", "bancontact", "ideal"],
+      line_items: [{ price: supporterPriceId, quantity: 1 }],
+      success_url: successUrl,
+      cancel_url: cancelUrl,
+      metadata: {
+        userId,
+      },
+    });
+
+    return new Response(
+        JSON.stringify({ sessionId: session.id, url: session.url }),
+        { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+    );
+  } catch (error) {
+    console.error("Error creating supporter checkout session:", error);
+    return new Response(
+        JSON.stringify({ error: error.message }),
+        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+    );
+  }
+});
