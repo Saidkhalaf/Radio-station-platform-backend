@@ -38,7 +38,6 @@ node_modules/
 dist/
 build/
 .cache/
-.tmp/
 
 # ----------------------------
 # Strapi
@@ -49,7 +48,6 @@ strapi/.strapi-cloud.json
 strapi/license.txt
 strapi/public/uploads/
 strapi/.cache/
-strapi/.tmp/
 strapi/dist/
 strapi/build/
 
