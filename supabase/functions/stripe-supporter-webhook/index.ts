@@ -74,11 +74,25 @@ async function upsertSubscription(args: {
     price: computePrice(sub),
   };
 
-  const { error } = await supabase
+  console.log("[webhook] upsert subscriptions payload:", {
+    userId,
+    stripe_subscription_id: payload.stripe_subscription_id,
+    stripe_customer_id: payload.stripe_customer_id,
+    supporter_status: payload.supporter_status,
+    cancel_at_period_end: payload.cancel_at_period_end,
+    period_start: payload.period_start,
+    period_end: payload.period_end,
+    price: payload.price,
+  });
+
+  const { data, error } = await supabase
       .from("subscriptions")
-      .upsert(payload, { onConflict: "stripe_subscription_id" });
+      .upsert(payload, { onConflict: "stripe_subscription_id" })
+      .select();
 
   if (error) throw new Error(`Failed to upsert subscription: ${error.message}`);
+
+  console.log("[webhook] upsert subscriptions OK rows:", data?.length ?? 0);
 
   return supporter_status;
 }
@@ -90,14 +104,19 @@ async function syncRole(args: {
 }) {
   const { supabase, userId, supporter_status } = args;
 
+  console.log("[webhook] sync role:", { userId, supporter_status });
+
   // Keep SUPPORTER while ACTIVE (even if cancel_at_period_end=true)
   // Remove when PAST_DUE or CANCELED
   if (supporter_status === "ACTIVE") {
-    const { error } = await supabase
+    const { data, error } = await supabase
         .from("user_roles")
-        .upsert({ userId, role: "SUPPORTER" }, { onConflict: "userId,role" });
+        .upsert({ userId, role: "SUPPORTER" }, { onConflict: "userId,role" })
+        .select();
 
     if (error) throw new Error(`Failed to upsert SUPPORTER role: ${error.message}`);
+
+    console.log("[webhook] SUPPORTER role upsert OK rows:", data?.length ?? 0);
     return;
   }
 
@@ -108,6 +127,8 @@ async function syncRole(args: {
       .eq("role", "SUPPORTER");
 
   if (error) throw new Error(`Failed to delete SUPPORTER role: ${error.message}`);
+
+  console.log("[webhook] SUPPORTER role deleted OK");
 }
 
 Deno.serve(async (req) => {
@@ -115,30 +136,62 @@ Deno.serve(async (req) => {
     return new Response("ok", { headers: corsHeaders });
   }
 
+  // Minimal request tracing
+  console.log("[webhook] incoming request", {
+    method: req.method,
+    hasStripeSignature: Boolean(getStripeSignature(req)),
+    url: req.url,
+  });
+
   try {
-    const stripe = new Stripe(assertEnv("STRIPE_SECRET_KEY"), {
+    // Env sanity checks (do not print secrets)
+    const stripeSecretKey = assertEnv("STRIPE_SECRET_KEY");
+    const webhookSecret = assertEnv("STRIPE_WEBHOOK_SECRET");
+    const supabaseUrl = assertEnv("SUPABASE_URL");
+    const supabaseServiceRole = assertEnv("SUPABASE_SERVICE_ROLE_KEY");
+
+    console.log("[webhook] env ok:", {
+      hasStripeSecretKey: Boolean(stripeSecretKey),
+      hasWebhookSecret: Boolean(webhookSecret),
+      supabaseUrl,
+      hasServiceRoleKey: Boolean(supabaseServiceRole),
+    });
+
+    const stripe = new Stripe(stripeSecretKey, {
       apiVersion: "2023-10-16",
       httpClient: Stripe.createFetchHttpClient(),
     });
 
     const signature = getStripeSignature(req);
     if (!signature) {
+      console.warn("[webhook] missing stripe-signature header");
       return new Response(JSON.stringify({ error: "Missing Stripe signature" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    const webhookSecret = assertEnv("STRIPE_WEBHOOK_SECRET");
     const rawBody = await req.text();
+    console.log("[webhook] raw body length:", rawBody.length);
 
-    const event = await stripe.webhooks.constructEventAsync(
-        rawBody,
-        signature,
-        webhookSecret,
-    );
+    let event: Stripe.Event;
+    try {
+      event = await stripe.webhooks.constructEventAsync(rawBody, signature, webhookSecret);
+    } catch (e) {
+      console.error("[webhook] signature verification failed:", e?.message ?? e);
+      return new Response(JSON.stringify({ error: "Invalid signature", details: e?.message ?? String(e) }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
-    const supabase = createClient(assertEnv("SUPABASE_URL"), assertEnv("SUPABASE_SERVICE_ROLE_KEY"), {
+    console.log("[webhook] event received:", {
+      type: event.type,
+      id: event.id,
+      created: event.created,
+    });
+
+    const supabase = createClient(supabaseUrl, supabaseServiceRole, {
       auth: { persistSession: false },
     });
 
@@ -150,18 +203,32 @@ Deno.serve(async (req) => {
     ) {
       const sub = event.data.object as Stripe.Subscription;
 
+      console.log("[webhook] subscription event:", {
+        stripe_subscription_id: sub.id,
+        stripe_status: sub.status,
+        cancel_at_period_end: sub.cancel_at_period_end,
+        current_period_end: sub.current_period_end,
+        metadata_keys: Object.keys(sub.metadata ?? {}),
+      });
+
       const userId =
           (sub.metadata?.userId as string | undefined) ||
           (sub.metadata?.userid as string | undefined) ||
           "";
 
       if (!userId) {
-        console.warn(`Missing userId metadata on subscription ${sub.id}`);
-        return new Response(JSON.stringify({ received: true, warning: "missing_userId_metadata" }), {
-          status: 200,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        console.warn("[webhook] Missing userId metadata on subscription", {
+          stripe_subscription_id: sub.id,
+          metadata: sub.metadata,
         });
+
+        return new Response(
+            JSON.stringify({ received: true, warning: "missing_userId_metadata" }),
+            { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
       }
+
+      console.log("[webhook] resolved userId from metadata:", userId);
 
       const supporter_status = await upsertSubscription({ supabase, userId, sub });
       await syncRole({ supabase, userId, supporter_status });
@@ -181,7 +248,13 @@ Deno.serve(async (req) => {
               ? invoice.subscription
               : invoice.subscription?.id ?? null;
 
+      console.log("[webhook] invoice.payment_failed:", {
+        invoice_id: invoice.id,
+        subscription_id: subId,
+      });
+
       if (!subId) {
+        console.warn("[webhook] invoice.payment_failed without subscription id");
         return new Response(JSON.stringify({ received: true }), {
           status: 200,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -190,18 +263,30 @@ Deno.serve(async (req) => {
 
       const sub = await stripe.subscriptions.retrieve(subId);
 
+      console.log("[webhook] retrieved subscription after payment_failed:", {
+        stripe_subscription_id: sub.id,
+        stripe_status: sub.status,
+        metadata_keys: Object.keys(sub.metadata ?? {}),
+      });
+
       const userId =
           (sub.metadata?.userId as string | undefined) ||
           (sub.metadata?.userid as string | undefined) ||
           "";
 
       if (!userId) {
-        console.warn(`Missing userId metadata on subscription ${sub.id} (invoice.payment_failed)`);
-        return new Response(JSON.stringify({ received: true, warning: "missing_userId_metadata" }), {
-          status: 200,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        console.warn("[webhook] Missing userId metadata on subscription (invoice.payment_failed)", {
+          stripe_subscription_id: sub.id,
+          metadata: sub.metadata,
         });
+
+        return new Response(
+            JSON.stringify({ received: true, warning: "missing_userId_metadata" }),
+            { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
       }
+
+      console.log("[webhook] resolved userId from metadata:", userId);
 
       const supporter_status = await upsertSubscription({ supabase, userId, sub });
       await syncRole({ supabase, userId, supporter_status });
@@ -212,13 +297,14 @@ Deno.serve(async (req) => {
       });
     }
 
-    // ignore other events
+    console.log("[webhook] event ignored:", event.type);
+
     return new Response(JSON.stringify({ received: true }), {
       status: 200,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error) {
-    console.error("stripe-supporter-webhook error:", error);
+    console.error("[webhook] unhandled error:", error?.message ?? error, error);
     return new Response(JSON.stringify({ error: error.message }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
