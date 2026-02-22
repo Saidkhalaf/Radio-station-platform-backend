@@ -1,0 +1,44 @@
+### Supporter Authentication and Tracklist Access Test
+### This file automatically logs in the supporter
+### and reuses the JWT token for authenticated requests.
+
+
+### Step 1 — Authenticate as Supporter and store JWT automatically
+POST http://localhost:1337/api/auth/local
+Content-Type: application/json
+
+{
+  "identifier": "supporter@gmail.com",
+  "password": "supporter123"
+}
+
+> {%
+    client.global.set("supporter_jwt", response.body.jwt);
+%}
+
+### Expected Result:
+### - HTTP 200 OK
+### - JWT automatically stored in variable supporter_jwt
+
+
+### Step 2 — Access TrackListItems as Supporter using stored JWT
+GET http://localhost:1337/api/tracklist-items
+Authorization: Bearer {{supporter_jwt}}
+
+### Expected Result:
+### - HTTP 200 OK
+### - TrackListItems returned successfully
+
+
+### Step 3 — Attempt access as Visitor (Unauthorized)
+GET http://localhost:1337/api/tracklist-items
+
+### Expected Result:
+### - HTTP 403 Forbidden
+
+
+### Step 4 — Verify Public Access to Shows
+GET http://localhost:1337/api/shows
+
+### Expected Result:
+### - HTTP 200 OK
