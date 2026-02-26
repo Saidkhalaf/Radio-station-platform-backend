@@ -21,4 +21,23 @@ Content-Type: application/json
   "phone_number": "+1234567890"
 }
 
+
+###
+# Login to get fresh JWT token
+POST http://localhost:1337/api/auth/local
+Content-Type: application/json
+
+{
+  "identifier": "john@example.com",
+  "password": "StrongPassword123"
+}
+
+###
+
+###
+# Create Stripe Supporter Checkout Session
+POST http://localhost:1337/api/billing/supporter/checkout-session
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzcyMTE3MTgzLCJleHAiOjE3NzQ3MDkxODN9.9Uv0csBOb-6mQ-gjPIKXmdhGZvVyEV-sMZxPAPJfiC8
+
 ###

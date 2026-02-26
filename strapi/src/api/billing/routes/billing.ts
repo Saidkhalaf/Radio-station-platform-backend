@@ -6,7 +6,7 @@ export default {
             path: '/billing/supporter/checkout-session',
             handler: 'billing.createSupporterCheckoutSession',
             config: {
-                auth: {}, // requires Strapi Users & Permissions JWT
+                auth: false,
             },
         },
     ],
