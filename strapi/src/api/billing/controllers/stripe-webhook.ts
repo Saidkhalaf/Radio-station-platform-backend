@@ -21,9 +21,13 @@ function mapStripeStatusToSupporterStatus(stripeStatus: string): SupporterStatus
 
 function getInvoiceSubscriptionId(invoice: Stripe.Invoice): string | null {
     const subFromParent = invoice.parent?.subscription_details?.subscription;
-    if (typeof subFromParent === 'string') return subFromParent;
-    if (subFromParent && typeof subFromParent === 'object' && 'id' in subFromParent) return subFromParent.id;
 
+    if (typeof subFromParent === 'string') return subFromParent;
+    if (subFromParent && typeof subFromParent === 'object' && 'id' in subFromParent) {
+        return (subFromParent as { id: string }).id;
+    }
+
+    // Optional legacy fallback if older payloads still include invoice.subscription
     const legacy = (invoice as any).subscription as string | { id: string } | null | undefined;
     if (typeof legacy === 'string') return legacy;
     if (legacy && typeof legacy === 'object' && typeof legacy.id === 'string') return legacy.id;
@@ -31,8 +35,22 @@ function getInvoiceSubscriptionId(invoice: Stripe.Invoice): string | null {
     return null;
 }
 
+function getRawBody(ctx: any): Buffer | string | null {
+    // Strapi + includeUnparsed: true should store raw body here
+    const unparsed = Symbol.for('unparsedBody');
+
+    const fromSymbol = ctx?.request?.body?.[unparsed];
+    if (fromSymbol) return fromSymbol;
+
+    // Fallbacks some setups use (harmless to keep)
+    const fromRawBody = ctx?.request?.rawBody;
+    if (fromRawBody) return fromRawBody;
+
+    return null;
+}
+
 export default {
-    async handle(ctx) {
+    async handle(ctx: any) {
         const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
         const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
@@ -44,10 +62,7 @@ export default {
         const sig = ctx.request.header['stripe-signature'];
         if (!sig) return ctx.throw(400, 'Missing stripe-signature header');
 
-        const rawBody =
-            (ctx.request.body && (ctx.request.body as any)[Symbol.for('unparsedBody')]) ||
-            (ctx.request as any).rawBody;
-
+        const rawBody = getRawBody(ctx);
         if (!rawBody) return ctx.throw(400, 'Missing raw body (needed for Stripe signature verification)');
 
         let event: Stripe.Event;
@@ -91,7 +106,6 @@ export default {
             const invoice = event.data.object as Stripe.Invoice;
 
             const subId = getInvoiceSubscriptionId(invoice);
-
             if (!subId) {
                 ctx.body = { received: true, warning: 'missing_subscription_id' };
                 return;

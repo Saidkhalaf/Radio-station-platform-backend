@@ -1,6 +1,4 @@
 export default (plugin: any) => {
-    strapi.log.info('✅ users-permissions register override LOADED');
-
     const originalRegister = plugin.controllers.auth.register;
 
     plugin.controllers.auth.register = async (ctx: any) => {
