@@ -92,8 +92,13 @@ export default () => ({
 
         const { periodStartSec, periodEndSec } = getPeriodFromSubscription(sub);
 
+        // Check if subscription already exists
+        const existing = await strapi.db.query('api::subscription.subscription').findOne({
+            where: { stripe_subscription_id: sub.id },
+        });
+
         const payload = {
-            userId,
+            user_id: userId,
             stripe_subscription_id: sub.id,
             stripe_customer_id: extractCustomerId(sub),
             supporter_status: supporterStatus,
@@ -103,11 +108,17 @@ export default () => ({
             price: computePrice(sub),
         };
 
-        await strapi.db
-            .connection('strapi.subscriptions')
-            .insert(payload)
-            .onConflict('stripe_subscription_id')
-            .merge(payload);
+        if (existing) {
+            // Update existing subscription
+            await strapi.entityService.update('api::subscription.subscription', existing.id, {
+                data: payload,
+            });
+        } else {
+            // Create new subscription
+            await strapi.entityService.create('api::subscription.subscription', {
+                data: payload,
+            });
+        }
 
         const supporterRoleId = await findStrapiRoleIdByName('Supporter');
         const authenticatedRoleId = await findStrapiRoleIdByName('Authenticated');
