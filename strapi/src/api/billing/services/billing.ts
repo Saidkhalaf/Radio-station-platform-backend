@@ -1,46 +1,83 @@
-// strapi/src/api/billing/services/billing.ts
-import Stripe from 'stripe';
+import type Stripe from 'stripe';
 
-type CreateSessionArgs = {
-    userId: string | number;
-    userEmail?: string | null;
-    origin?: string | null;
-};
+type SupporterStatus = 'ACTIVE' | 'PAST_DUE' | 'CANCELED';
 
-function getStripe(): Stripe {
-    const key = process.env.STRIPE_SECRET_KEY;
-    if (!key) throw new Error('Missing STRIPE_SECRET_KEY');
+function toIsoFromUnixSeconds(sec?: number | null): string | null {
+    if (!sec) return null;
+    return new Date(sec * 1000).toISOString();
+}
 
-    return new Stripe(key, {
-        apiVersion: '2026-02-25.clover',
+function extractCustomerId(sub: Stripe.Subscription): string | null {
+    if (!sub.customer) return null;
+    if (typeof sub.customer === 'string') return sub.customer;
+    return sub.customer.id ?? null;
+}
+
+function computePrice(sub: Stripe.Subscription): number {
+    const firstItem = sub.items?.data?.[0];
+    const unitAmount = firstItem?.price?.unit_amount ?? 0; // cents
+    return unitAmount / 100;
+}
+
+function getPeriodFromSubscription(sub: Stripe.Subscription): {
+    periodStartSec: number | null;
+    periodEndSec: number | null;
+} {
+    const firstItem = sub.items?.data?.[0];
+    return {
+        periodStartSec: firstItem?.current_period_start ?? null,
+        periodEndSec: firstItem?.current_period_end ?? null,
+    };
+}
+
+async function findStrapiRoleIdByName(roleName: string): Promise<number | null> {
+    const role = await strapi.db.query('plugin::users-permissions.role').findOne({
+        where: { name: roleName },
+        select: ['id'],
     });
+    return role?.id ?? null;
 }
 
 export default () => ({
-    async createSupporterCheckoutSession({ userId, userEmail, origin }: CreateSessionArgs) {
-        const supporterPriceId = process.env.SUPPORTER_PRICE_ID;
-        if (!supporterPriceId) throw new Error('Missing SUPPORTER_PRICE_ID');
+    async upsertSubscriptionAndSyncStrapiRole(args: {
+        stripe: Stripe;
+        userId: string;
+        subscription: Stripe.Subscription;
+        supporterStatus: SupporterStatus;
+    }) {
+        const { userId, subscription: sub, supporterStatus } = args;
 
-        const safeOrigin = origin || process.env.FRONTEND_ORIGIN || 'http://localhost:3000';
+        const { periodStartSec, periodEndSec } = getPeriodFromSubscription(sub);
 
-        const successUrl = `${safeOrigin}/supporter/success?session_id={CHECKOUT_SESSION_ID}`;
-        const cancelUrl = `${safeOrigin}/supporter/cancel`;
+        const payload = {
+            userId,
+            stripe_subscription_id: sub.id,
+            stripe_customer_id: extractCustomerId(sub),
+            supporter_status: supporterStatus,
+            cancel_at_period_end: Boolean(sub.cancel_at_period_end),
+            period_start: toIsoFromUnixSeconds(periodStartSec),
+            period_end: toIsoFromUnixSeconds(periodEndSec),
+            price: computePrice(sub),
+        };
 
-        const stripe = getStripe();
+        await strapi.db
+            .connection('strapi.subscriptions')
+            .insert(payload)
+            .onConflict('stripe_subscription_id')
+            .merge(payload);
 
-        const session = await stripe.checkout.sessions.create({
-            mode: 'subscription',
-            payment_method_types: ['card', 'bancontact', 'ideal'],
-            line_items: [{ price: supporterPriceId, quantity: 1 }],
-            success_url: successUrl,
-            cancel_url: cancelUrl,
-            customer_email: userEmail || undefined,
-            metadata: { userId: String(userId) },
-            subscription_data: {
-                metadata: { userId: String(userId) }, // ensures webhook events include userId
-            },
+        const supporterRoleId = await findStrapiRoleIdByName('Supporter');
+        const authenticatedRoleId = await findStrapiRoleIdByName('Authenticated');
+
+        if (!supporterRoleId) throw new Error('Missing Strapi role: Supporter');
+        if (!authenticatedRoleId) throw new Error('Missing Strapi role: Authenticated');
+
+        const targetRoleId = supporterStatus === 'ACTIVE' ? supporterRoleId : authenticatedRoleId;
+
+        await strapi.entityService.update('plugin::users-permissions.user', userId as any, {
+            data: { role: targetRoleId },
         });
 
-        return { sessionId: session.id, url: session.url };
+        return { ok: true };
     },
 });
