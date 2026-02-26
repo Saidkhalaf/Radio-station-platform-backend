@@ -4,12 +4,12 @@ POST http://localhost:1337/api/auth/local/register
 Content-Type: application/json
 
 {
-  "username": "johndoe",
-  "email": "john@example.com",
+  "username": "omarhammad",
+  "email": "omar@example.com",
   "password": "StrongPassword123",
-  "first_name": "John",
-  "last_name": "Doe",
-  "phone_number": "+1234567890"
+  "first_name": "Omar",
+  "last_name": "Hammad",
+  "phone_number": "+32465358794"
 }
 
 ###
@@ -18,7 +18,7 @@ POST http://localhost:1337/api/auth/local
 Content-Type: application/json
 
 {
-  "identifier": "john@example.com",
+  "identifier": "omar@example.com",
   "password": "StrongPassword123"
 }
 
