@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "donations",
+  "info": {
+    "singularName": "donation",
+    "pluralName": "donations",
+    "displayName": "Donation"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "userId": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "amount": {
+      "type": "decimal",
+      "required": true
+    },
+    "processed_at": {
+      "type": "datetime",
+      "required": true
+    },
+    "donor_email": {
+      "type": "email",
+      "required": true
+    },
+    "donor_name": {
+      "type": "string",
+      "required": true
+    },
+    "stripe_payment_intent_id": {
+      "type": "uid",
+      "required": true
+    }
+  }
+}

@@ -14,12 +14,15 @@
     "stop": "npx --yes supabase@latest stop",
     "db_reset": "npx --yes supabase@latest db reset",
     "migration:new": "npx --yes supabase@latest migration new",
-    "functions:new": "npx --yes supabase@latest function new"
+    "functions:new": "npx --yes supabase@latest functions new",
+    "functions:serve": "npx --yes supabase@latest functions serve",
+    "stripe_login": "npx  stripe login"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "dotenv": "^17.3.1"
+    "dotenv": "^17.3.1",
+    "stripe": "^20.3.1"
   }
 }

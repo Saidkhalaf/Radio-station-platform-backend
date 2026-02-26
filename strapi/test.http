@@ -1,0 +1,31 @@
+###
+# Register
+POST http://localhost:1337/api/auth/local/register
+Content-Type: application/json
+
+{
+  "username": "johndoe",
+  "email": "john@example.com",
+  "password": "StrongPassword123",
+  "first_name": "John",
+  "last_name": "Doe",
+  "phone_number": "+1234567890"
+}
+
+###
+# Login
+POST http://localhost:1337/api/auth/local
+Content-Type: application/json
+
+{
+  "identifier": "john@example.com",
+  "password": "StrongPassword123"
+}
+
+> {% client.global.set("auth_token", response.body.jwt); %}
+
+###
+# Create Stripe Supporter Checkout Session
+POST http://localhost:1337/api/billing/supporter/checkout-session
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
