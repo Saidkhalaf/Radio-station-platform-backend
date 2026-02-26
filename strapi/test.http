@@ -1,0 +1,24 @@
+###
+# curl -X POST http://localhost:1337/api/auth/local/register
+#  -H "Content-Type: application/json"
+#  -d '{
+#    "username": "johndoe",
+#    "email": "john@example.com",
+#    "password": "StrongPassword123",
+#    "first_name": "John",
+#    "last_name": "Doe",
+#    "phone_number": "+1234567890"
+#  }'
+POST http://localhost:1337/api/auth/local/register
+Content-Type: application/json
+
+{
+  "username": "johndoe",
+  "email": "john@example.com",
+  "password": "StrongPassword123",
+  "first_name": "John",
+  "last_name": "Doe",
+  "phone_number": "+1234567890"
+}
+
+###

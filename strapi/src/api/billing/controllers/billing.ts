@@ -1,7 +1,5 @@
 // strapi/src/api/billing/controllers/billing.ts
-import { factories } from '@strapi/strapi';
-
-export default factories.createCoreController('api::billing.billing', ({ strapi }) => ({
+export default {
     async createSupporterCheckoutSession(ctx) {
         const user = ctx.state.user; // Strapi authenticated user (Users & Permissions)
 
@@ -17,4 +15,4 @@ export default factories.createCoreController('api::billing.billing', ({ strapi 
 
         ctx.body = { sessionId, url };
     },
-}));
+};

@@ -12,7 +12,7 @@ function getStripe(): Stripe {
     if (!key) throw new Error('Missing STRIPE_SECRET_KEY');
 
     return new Stripe(key, {
-        apiVersion: '2023-10-16',
+        apiVersion: '2026-02-25.clover',
     });
 }
 
