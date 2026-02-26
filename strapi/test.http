@@ -38,6 +38,6 @@ Content-Type: application/json
 # Create Stripe Supporter Checkout Session
 POST http://localhost:1337/api/billing/supporter/checkout-session
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzcyMTE3MTgzLCJleHAiOjE3NzQ3MDkxODN9.9Uv0csBOb-6mQ-gjPIKXmdhGZvVyEV-sMZxPAPJfiC8
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzcyMTIxMDk1LCJleHAiOjE3NzQ3MTMwOTV9.Pon13y6IzjtPPjJWWoeCPWuOq9mCXXvWjHLqO4mams8
 
 ###
