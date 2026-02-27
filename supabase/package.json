@@ -7,22 +7,11 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "bootstrap:admin": "node scripts/bootstrap-admin.mjs",
     "status": "npx --yes supabase@latest status",
     "start": "npx --yes supabase@latest start",
-    "stop": "npx --yes supabase@latest stop",
-    "db_reset": "npx --yes supabase@latest db reset",
-    "migration:new": "npx --yes supabase@latest migration new",
-    "functions:new": "npx --yes supabase@latest functions new",
-    "functions:serve": "npx --yes supabase@latest functions serve",
-    "stripe_login": "npx  stripe login"
+    "stop": "npx --yes supabase@latest stop"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "dotenv": "^17.3.1",
-    "stripe": "^20.3.1"
-  }
+  "license": "ISC"
 }

@@ -1,23 +1,7 @@
-## How to init supabase
+# Supabase Database
 
-```
-npx supabase init
-```
+This Supabase project is used **only for database purposes** and contains **no backend code or Edge Functions**.
 
-## How to start supabase
+The database is used by **Strapi**, which handles the backend logic. Strapi is currently connected to a **Supabase Cloud project**.
 
-```
-npx supabase start
-```
-
-## How to create supabase edge function
-
-```
-npx supabase functions new <fun-name>
-```
-
-## How to create  initial migration
-
-```
-npx supabase migration new <schema-name>
-```
+This repository exists as a **local backup and recovery option** in case of issues with the cloud database.
