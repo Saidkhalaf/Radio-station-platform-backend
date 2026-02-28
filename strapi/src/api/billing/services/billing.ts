@@ -48,14 +48,14 @@ function getPeriodFromSubscription(sub: Stripe.Subscription): {
 
 async function findStrapiRoleIdByName(roleName: string): Promise<number | null> {
     const role = await strapi.db.query('plugin::users-permissions.role').findOne({
-        where: { name: roleName },
+        where: {name: roleName},
         select: ['id'],
     });
     return role?.id ?? null;
 }
 
 export default () => ({
-    async createSupporterCheckoutSession({ userId, userEmail, origin }: CreateSessionArgs) {
+    async createSubscriptionCheckoutSession({userId, userEmail, origin}: CreateSessionArgs) {
         const supporterPriceId = process.env.SUPPORTER_PRICE_ID;
         if (!supporterPriceId) throw new Error('Missing SUPPORTER_PRICE_ID');
 
@@ -69,32 +69,31 @@ export default () => ({
         const session = await stripe.checkout.sessions.create({
             mode: 'subscription',
             payment_method_types: ['card', 'bancontact', 'ideal'],
-            line_items: [{ price: supporterPriceId, quantity: 1 }],
+            line_items: [{price: supporterPriceId, quantity: 1}],
             success_url: successUrl,
             cancel_url: cancelUrl,
             customer_email: userEmail || undefined,
-            metadata: { userId: String(userId) },
+            metadata: {userId: String(userId)},
             subscription_data: {
-                metadata: { userId: String(userId) },
+                metadata: {userId: String(userId)},
             },
         });
 
-        return { sessionId: session.id, url: session.url };
+        return {sessionId: session.id, url: session.url};
     },
 
-    async upsertSubscriptionAndSyncStrapiRole(args: {
-        stripe: Stripe;
-        userId: string;
-        subscription: Stripe.Subscription;
-        supporterStatus: SupporterStatus;
-    }) {
-        const { userId, subscription: sub, supporterStatus } = args;
+    async createDonationCheckoutSession({userId, userEmail, origin}: CreateSessionArgs) {
 
-        const { periodStartSec, periodEndSec } = getPeriodFromSubscription(sub);
+        //TODO : IMPLEMENT THE CHECKOUT SESSION FOR DONATION (SERVICE)
+    },
+    async upsertSubscriptionAndSyncStrapiRole(args: { stripe: Stripe; userId: string; subscription: Stripe.Subscription; supporterStatus: SupporterStatus; }) {
+        const {userId, subscription: sub, supporterStatus} = args;
+
+        const {periodStartSec, periodEndSec} = getPeriodFromSubscription(sub);
 
         // Check if subscription already exists
         const existing = await strapi.db.query('api::subscription.subscription').findOne({
-            where: { stripe_subscription_id: sub.id },
+            where: {stripe_subscription_id: sub.id},
         });
 
         const payload = {
@@ -129,9 +128,12 @@ export default () => ({
         const targetRoleId = supporterStatus === 'ACTIVE' ? supporterRoleId : authenticatedRoleId;
 
         await strapi.entityService.update('plugin::users-permissions.user', userId as any, {
-            data: { role: targetRoleId },
+            data: {role: targetRoleId},
         });
 
-        return { ok: true };
+        return {ok: true};
     },
+    async upsertDonation(){
+        // TODO : INSERT DONATION AFTER SUCCESSFUL PAYMENT TO DONATION TABLE
+    }
 });

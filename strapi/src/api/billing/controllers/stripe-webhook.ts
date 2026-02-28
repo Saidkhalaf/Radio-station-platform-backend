@@ -35,6 +35,14 @@ function getInvoiceSubscriptionId(invoice: Stripe.Invoice): string | null {
     return null;
 }
 
+function handleSubscriptionEvents() {
+
+}
+
+function handleDonationEvents() {
+
+}
+
 function getRawBody(ctx: any): Buffer | string | null {
     // Strapi + includeUnparsed: true should store raw body here
     const unparsed = Symbol.for('unparsedBody');
