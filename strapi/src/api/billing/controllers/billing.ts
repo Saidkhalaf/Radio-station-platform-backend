@@ -1,4 +1,4 @@
-// strapi/src/api/billing/controllers/subscription_checkout.ts
+// strapi/src/api/billing/controllers/billing.ts
 export default {
     async createSubscriptionCheckoutSession(ctx) {
         // Manual JWT authentication
@@ -8,14 +8,14 @@ export default {
         }
 
         const token = authHeader.replace('Bearer ', '');
-
+        
         try {
             // Verify JWT token
             const decoded = await strapi.plugins['users-permissions'].services.jwt.verify(token);
-
+            
             // Fetch user
             const user = await strapi.query('plugin::users-permissions.user').findOne({
-                where: {id: decoded.id},
+                where: { id: decoded.id },
             });
 
             if (!user) {
@@ -23,24 +23,63 @@ export default {
             }
 
             // Create Stripe checkout session
-            const {sessionId, url} = await strapi
+            const { sessionId, url } = await strapi
                 .service('api::billing.billing')
-                .createSubscriptionCheckoutSession({
+                .createSupporterCheckoutSession({
                     userId: user.id,
                     userEmail: user.email,
                     origin: ctx.request.header.origin || process.env.FRONTEND_ORIGIN,
                 });
 
-            ctx.body = {sessionId, url};
+            ctx.body = { sessionId, url };
         } catch (error) {
             return ctx.unauthorized('Invalid or expired token');
         }
     },
+
     async createDonationCheckoutSession(ctx) {
-        //TODO : IMPLEMENT THE CHECKOUT SESSION FOR DONATION (CONTROLLER)
+        // Manual JWT authentication
+        const authHeader = ctx.request.header.authorization;
+        if (!authHeader || !authHeader.startsWith('Bearer ')) {
+            return ctx.unauthorized('No authorization token provided');
+        }
 
+        const token = authHeader.replace('Bearer ', '');
+        
+        try {
+            // Verify JWT token
+            const decoded = await strapi.plugins['users-permissions'].services.jwt.verify(token);
+            
+            // Fetch user
+            const user = await strapi.query('plugin::users-permissions.user').findOne({
+                where: { id: decoded.id },
+            });
 
+            if (!user) {
+                return ctx.unauthorized('User not found');
+            }
+
+            // Validate amount from request body (in Euros)
+            const { amount } = ctx.request.body;
+            if (!amount || typeof amount !== 'number' || amount <= 0) {
+                return ctx.badRequest('Valid donation amount in Euros is required (e.g., 10.00 for €10)');
+            }
+
+            // Create Stripe checkout session for one-time donation
+            const { sessionId, url } = await strapi
+                .service('api::billing.billing')
+                .createDonationCheckoutSession({
+                    userId: user.id,
+                    userEmail: user.email,
+                    userName: user.username,
+                    amount,
+                    origin: ctx.request.header.origin || process.env.FRONTEND_ORIGIN,
+                });
+
+            ctx.body = { sessionId, url };
+        } catch (error) {
+            strapi.log.error('Error creating donation checkout session:', error);
+            return ctx.badRequest('Failed to create donation checkout session');
+        }
     },
-
-
 };

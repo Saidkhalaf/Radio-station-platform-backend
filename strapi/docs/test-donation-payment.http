@@ -1,0 +1,124 @@
+### Donation Payment Test
+### This file tests the one-time donation payment functionality
+### It automatically logs in a user and creates a donation checkout session
+
+
+### Step 1 — Authenticate as User and store JWT automatically
+POST http://localhost:1337/api/auth/local
+Content-Type: application/json
+
+{
+  "identifier": "supporter@gmail.com",
+  "password": "supporter123"
+}
+
+> {%
+    client.global.set("user_jwt", response.body.jwt);
+%}
+
+### Expected Result:
+### - HTTP 200 OK
+### - JWT automatically stored in variable user_jwt
+
+
+### Step 2 — Create Donation Checkout Session (€10)
+POST http://localhost:1337/api/billing/donation/checkout-session
+Authorization: Bearer {{user_jwt}}
+Content-Type: application/json
+
+{
+  "amount": 10.00
+}
+
+### Expected Result:
+### - HTTP 200 OK
+### - Returns sessionId and url for Stripe checkout
+
+### - Response format: { "sessionId": "cs_...", "url": "https://checkout.stripe.com/..." }
+
+### Step 3 — Create Donation Checkout Session (€25)
+POST http://localhost:1337/api/billing/donation/checkout-session
+Authorization: Bearer {{user_jwt}}
+Content-Type: application/json
+
+{
+  "amount": 25.00
+}
+
+### Expected Result:
+### - HTTP 200 OK
+### - Returns sessionId and url for Stripe checkout
+
+
+### Step 4 — Create Donation Checkout Session (€50)
+POST http://localhost:1337/api/billing/donation/checkout-session
+Authorization: Bearer {{user_jwt}}
+Content-Type: application/json
+
+{
+  "amount": 50.00
+}
+
+### Expected Result:
+### - HTTP 200 OK
+### - Returns sessionId and url for Stripe checkout
+
+
+### Step 5 — Attempt without Authorization (should fail)
+POST http://localhost:1337/api/billing/donation/checkout-session
+Content-Type: application/json
+
+{
+  "amount": 10.00
+}
+
+### Expected Result:
+### - HTTP 401 Unauthorized
+### - Error: "No authorization token provided"
+
+
+### Step 6 — Attempt with invalid amount (should fail)
+POST http://localhost:1337/api/billing/donation/checkout-session
+Authorization: Bearer {{user_jwt}}
+Content-Type: application/json
+
+{
+  "amount": -5.00
+}
+
+### Expected Result:
+### - HTTP 400 Bad Request
+### - Error: "Valid donation amount is required"
+
+
+### Step 7 — Attempt without amount (should fail)
+POST http://localhost:1337/api/billing/donation/checkout-session
+Authorization: Bearer {{user_jwt}}
+Content-Type: application/json
+
+{
+}
+
+### Expected Result:
+### - HTTP 400 Bad Request
+### - Error: "Valid donation amount is required"
+
+
+### Step 8 — Create Subscription Checkout Session (for comparison)
+POST http://localhost:1337/api/billing/subscription/checkout-session
+Authorization: Bearer {{user_jwt}}
+Content-Type: application/json
+
+### Expected Result:
+### - HTTP 200 OK
+### - Returns sessionId and url for Stripe subscription checkout
+### - This is recurring, unlike the donation which is one-time
+
+
+### Notes:
+### - Donation checkout uses mode: 'payment' (one-time)
+### - Subscription checkout uses mode: 'subscription' (recurring)
+### - Payment methods supported: card, bancontact
+### - Amount is in EUROS (e.g., 10.00 = €10.00, not cents)
+### - Amount will be converted to cents internally for Stripe (€10.00 → 1000 cents)
+### - After successful payment, webhook creates donation record automatically
