@@ -8,6 +8,14 @@ type CreateSessionArgs = {
     origin?: string | null;
 };
 
+type CreateDonationSessionArgs = {
+    userId: string | number;
+    userEmail?: string | null;
+    userName?: string | null;
+    amount: number;
+    origin?: string | null;
+};
+
 function getStripe(): Stripe {
     const StripeLib = require('stripe');
     const key = process.env.STRIPE_SECRET_KEY;
@@ -82,6 +90,82 @@ export default () => ({
         return { sessionId: session.id, url: session.url };
     },
 
+    async createDonationCheckoutSession({ userId, userEmail, userName, amount, origin }: CreateDonationSessionArgs) {
+        const safeOrigin = origin || process.env.FRONTEND_ORIGIN || 'http://localhost:3000';
+
+        const successUrl = `${safeOrigin}/donation/success?session_id={CHECKOUT_SESSION_ID}`;
+        const cancelUrl = `${safeOrigin}/donation/cancel`;
+
+        const stripe = getStripe();
+
+        // Convert amount from Euro to cents for Stripe
+        // e.g., €10.00 becomes 1000 cents
+        const amountInCents = Math.round(amount * 100);
+
+        const session = await stripe.checkout.sessions.create({
+            mode: 'payment',
+            payment_method_types: ['card', 'bancontact', 'ideal'],
+            line_items: [{
+                price_data: {
+                    currency: 'eur',
+                    product_data: {
+                        name: 'One time Donation',
+                        description: 'Support our radio station',
+                    },
+                    unit_amount: amountInCents,
+                },
+                quantity: 1,
+            }],
+            success_url: successUrl,
+            cancel_url: cancelUrl,
+            customer_email: userEmail || undefined,
+            metadata: { 
+                userId: String(userId),
+                userName: userName || 'Anonymous',
+                donationType: 'one-time',
+                amountInEuros: String(amount),
+            },
+        });
+
+        return { sessionId: session.id, url: session.url };
+    },
+
+    async createDonationRecord(args: {
+        userId: string | number;
+        userEmail: string;
+        userName: string;
+        amount: number;
+        paymentIntentId: string;
+    }) {
+        const { userId, userEmail, userName, amount, paymentIntentId } = args;
+
+        // Check if donation already exists
+        const existing = await strapi.db.query('api::donation.donation').findOne({
+            where: { stripe_payment_intent_id: paymentIntentId },
+        });
+
+        if (existing) {
+            strapi.log.info(`Donation with payment intent ${paymentIntentId} already exists`);
+            return { ok: true, alreadyExists: true };
+        }
+
+        // Create new donation record
+        await strapi.entityService.create('api::donation.donation', {
+            data: {
+                userId,
+                amount,
+                donor_email: userEmail,
+                donor_name: userName,
+                stripe_payment_intent_id: paymentIntentId,
+                processed_at: new Date().toISOString(),
+                publishedAt: new Date().toISOString(),
+            },
+        });
+
+        strapi.log.info(`Created donation record for user ${userId} with amount ${amount}`);
+        return { ok: true, alreadyExists: false };
+    },
+
     async upsertSubscriptionAndSyncStrapiRole(args: {
         stripe: Stripe;
         userId: string;
@@ -122,6 +206,8 @@ export default () => ({
 
         const supporterRoleId = await findStrapiRoleIdByName('Supporter');
         const authenticatedRoleId = await findStrapiRoleIdByName('Authenticated');
+        strapi.log.info(`supporterRoleId: ${supporterRoleId}` )
+        strapi.log.info(`authenticatedRoleId: ${authenticatedRoleId}` )
 
         if (!supporterRoleId) throw new Error('Missing Strapi role: Supporter');
         if (!authenticatedRoleId) throw new Error('Missing Strapi role: Authenticated');

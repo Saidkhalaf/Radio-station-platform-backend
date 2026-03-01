@@ -25,7 +25,20 @@ Content-Type: application/json
 > {% client.global.set("auth_token", response.body.jwt); %}
 
 ###
-# Create Stripe Supporter Checkout Session
-POST http://localhost:1337/api/billing/supporter/checkout-session
+# Create Stripe Subscription Checkout Session
+POST http://localhost:1337/api/billing/subscription/checkout-session
 Content-Type: application/json
 Authorization: Bearer {{auth_token}}
+
+
+
+##########
+
+### Step 2 — Create Donation Checkout Session (€10)
+POST http://localhost:1337/api/billing/donation/checkout-session
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "amount": 10.00
+}
