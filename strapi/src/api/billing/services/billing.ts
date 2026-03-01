@@ -220,4 +220,53 @@ export default () => ({
 
         return { ok: true };
     },
+
+    async cancelUserSubscription(args: { userId: string | number }) {
+        const { userId } = args;
+
+        // Find active subscription for this user
+        const subscription = await strapi.db.query('api::subscription.subscription').findOne({
+            where: { user_id: userId },
+            orderBy: { createdAt: 'desc' },
+        });
+
+        if (!subscription) {
+            return { success: false, message: 'No active subscription found' };
+        }
+
+        const stripeSubscriptionId = subscription.stripe_subscription_id;
+        if (!stripeSubscriptionId) {
+            return { success: false, message: 'No Stripe subscription ID found' };
+        }
+
+        try {
+            const stripe = getStripe();
+
+            // Cancel subscription at period end (doesn't cancel immediately, user keeps access until end of period)
+            const canceledSubscription = await stripe.subscriptions.update(stripeSubscriptionId, {
+                cancel_at_period_end: true,
+            });
+
+            strapi.log.info(`[Service] Cancelled subscription ${stripeSubscriptionId} for user ${userId}`);
+
+            // Update local subscription record
+            await strapi.entityService.update('api::subscription.subscription', subscription.id, {
+                data: {
+                    cancel_at_period_end: true,
+                },
+            });
+
+            // Note: We don't change the user role yet - they keep supporter status until period ends
+            // The webhook will handle role change when subscription actually ends
+
+            return { 
+                success: true, 
+                cancelAtPeriodEnd: true,
+                periodEnd: subscription.period_end,
+            };
+        } catch (error: any) {
+            strapi.log.error(`[Service] Error cancelling subscription: ${error.message}`);
+            return { success: false, message: error.message || 'Failed to cancel subscription in Stripe' };
+        }
+    },
 });
