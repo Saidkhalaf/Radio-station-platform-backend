@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>API Docs</title>
+
+    <link
+            rel="stylesheet"
+            href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css"
+    />
+</head>
+
+<body>
+<div id="swagger-ui"></div>
+
+<!-- Swagger library (must be before the init script) -->
+<script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+<script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-standalone-preset.js"></script>
+
+<script>
+    window.onload = function () {
+        const ui = SwaggerUIBundle({
+            url: "./swagger-spec.json",
+            dom_id: "#swagger-ui",
+            presets: [SwaggerUIBundle.presets.apis, SwaggerUIStandalonePreset],
+            layout: "StandaloneLayout",
+            persistAuthorization: true,
+
+            // ✅ THIS is what moves "Auth" to the top (tag ordering)
+            tagsSorter: (a, b) => {
+                if (a === "Auth" && b !== "Auth") return -1;
+                if (b === "Auth" && a !== "Auth") return 1;
+                return a.localeCompare(b);
+            },
+
+            // ✅ This sorts endpoints inside each tag group
+            operationsSorter: (a, b) => {
+                const pathA = (a.get("path") || "").toString();
+                const pathB = (b.get("path") || "").toString();
+                return pathA.localeCompare(pathB);
+            },
+
+            // ✅ Auto-authorize after login (token only, no "Bearer ")
+            responseInterceptor: (res) => {
+                try {
+                    const isLogin =
+                        res?.status === 200 &&
+                        typeof res?.url === "string" &&
+                        res.url.includes("/api/auth/local");
+
+                    if (!isLogin) return res;
+
+                    const data =
+                        typeof res.body === "string" ? JSON.parse(res.body) : res.body;
+
+                    const jwt = data?.jwt;
+                    if (!jwt) return res;
+
+                    localStorage.setItem("swagger_jwt", jwt);
+                    ui.preauthorizeApiKey("bearerAuth", jwt);
+                    console.log("✅ JWT auto-authorized");
+                } catch (e) {
+                    console.warn("JWT auto-auth failed:", e);
+                }
+                return res;
+            },
+        });
+
+        // ✅ Restore token on refresh
+        const saved = localStorage.getItem("swagger_jwt");
+        if (saved) {
+            ui.preauthorizeApiKey("bearerAuth", saved);
+            console.log("✅ JWT restored");
+        }
+
+        window.ui = ui;
+    };
+</script>
+</body>
+</html>
