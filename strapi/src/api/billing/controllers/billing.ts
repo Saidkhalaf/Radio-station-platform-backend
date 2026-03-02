@@ -85,4 +85,48 @@ export default {
             return ctx.badRequest('Failed to create donation checkout session');
         }
     },
+
+    async cancelSubscription(ctx) {
+        // Manual JWT authentication
+        const authHeader = ctx.request.header.authorization;
+        if (!authHeader || !authHeader.startsWith('Bearer ')) {
+            return ctx.unauthorized('No authorization token provided');
+        }
+
+        const token = authHeader.replace('Bearer ', '');
+        
+        try {
+            // Verify JWT token
+            const decoded = await strapi.plugins['users-permissions'].services.jwt.verify(token);
+            
+            // Fetch user
+            const user = await strapi.query('plugin::users-permissions.user').findOne({
+                where: { id: decoded.id },
+            });
+
+            if (!user) {
+                return ctx.unauthorized('User not found');
+            }
+
+            // Cancel subscription
+            const result = await strapi
+                .service('api::billing.billing')
+                .cancelUserSubscription({
+                    userId: user.id,
+                });
+
+            if (!result.success) {
+                return ctx.badRequest(result.message || 'Failed to cancel subscription');
+            }
+
+            ctx.body = { 
+                success: true, 
+                message: 'Subscription cancelled successfully',
+                cancelAtPeriodEnd: result.cancelAtPeriodEnd,
+            };
+        } catch (error) {
+            strapi.log.error('Error cancelling subscription:', error);
+            return ctx.badRequest('Failed to cancel subscription');
+        }
+    },
 };

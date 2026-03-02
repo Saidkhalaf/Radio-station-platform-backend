@@ -42,3 +42,9 @@ Content-Type: application/json
 {
   "amount": 10.00
 }
+
+###
+# Cancel Subscription
+POST http://localhost:1337/api/billing/subscription/cancel
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
