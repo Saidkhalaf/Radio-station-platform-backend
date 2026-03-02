@@ -12,7 +12,8 @@
     "start": "strapi start",
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",
-    "upgrade:dry": "npx @strapi/upgrade latest --dry"
+    "upgrade:dry": "npx @strapi/upgrade latest --dry",
+    "generate:docs": "strapi openapi generate --output ./public/swagger-spec.json && node scripts/patch-openapi.mjs"
   },
   "dependencies": {
     "@strapi/plugin-cloud": "^5.18.0",

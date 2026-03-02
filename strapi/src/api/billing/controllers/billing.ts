@@ -1,6 +1,7 @@
 // strapi/src/api/billing/controllers/billing.ts
 export default {
     async createSubscriptionCheckoutSession(ctx) {
+        strapi.log.info(`AUTH HEADER: ${ctx.request.header.authorization}`);
         // Manual JWT authentication
         const authHeader = ctx.request.header.authorization;
         if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -33,6 +34,8 @@ export default {
 
             ctx.body = { sessionId, url };
         } catch (error) {
+            strapi.log.error(`ERROR MSG: ${error.message}`);
+
             return ctx.unauthorized('Invalid or expired token');
         }
     },
