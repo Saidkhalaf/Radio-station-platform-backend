@@ -41,16 +41,10 @@
     "Ends": {
       "type": "datetime"
     },
-    "tracks": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::track.track"
-    },
     "tags": {
       "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::tag.tag",
-      "inversedBy": "shows"
+      "relation": "oneToMany",
+      "target": "api::tag.tag"
     }
   }
 }

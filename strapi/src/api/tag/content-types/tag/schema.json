@@ -13,12 +13,6 @@
   "attributes": {
     "name": {
       "type": "string"
-    },
-    "shows": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::show.show",
-      "mappedBy": "tags"
     }
   }
 }
