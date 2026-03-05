@@ -26,6 +26,13 @@
       "relation": "oneToMany",
       "target": "api::tracklist-item.tracklist-item",
       "mappedBy": "track_id"
+    },
+    "import": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "files"
+      ]
     }
   }
 }
