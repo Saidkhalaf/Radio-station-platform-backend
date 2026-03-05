@@ -77,6 +77,16 @@
     "phone_number": {
       "type": "string",
       "required": true
+    },
+    "userStatus": {
+      "type": "enumeration",
+      "default": "inactive",
+      "enum": [
+        "inactive",
+        "active",
+        "past_due",
+        "canceled"
+      ]
     }
   }
 }
