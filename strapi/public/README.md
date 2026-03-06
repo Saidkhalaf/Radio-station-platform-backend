@@ -5,7 +5,7 @@
 Regenerate the OpenAPI spec so the new route appears in Swagger.
 
 ```bash
-npm run strapi openapi generate -- --output ./public/swagger-spec.json
+npm run generate:docs
 ```
 
 ### Running the project
