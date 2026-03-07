@@ -269,4 +269,51 @@ export default () => ({
             return { success: false, message: error.message || 'Failed to cancel subscription in Stripe' };
         }
     },
+
+    async createCustomerPortalSession(args: {
+        userId: string | number;
+        origin?: string | null;
+    }) {
+        const { userId, origin } = args;
+
+        // Find user's subscription to get stripe_customer_id
+        const subscription = await strapi.db.query('api::subscription.subscription').findOne({
+            where: { user_id: userId },
+            orderBy: { createdAt: 'desc' },
+        });
+
+        if (!subscription || !subscription.stripe_customer_id) {
+            return { 
+                success: false, 
+                message: 'No active subscription or Stripe customer found. You need to be a supporter to access the customer portal.' 
+            };
+        }
+
+        const stripeCustomerId = subscription.stripe_customer_id;
+        const safeOrigin = origin || process.env.FRONTEND_ORIGIN || 'http://localhost:3000';
+        const returnUrl = `${safeOrigin}/supporter/portal`;
+
+        try {
+            const stripe = getStripe();
+
+            // Create Stripe customer portal session
+            const session = await stripe.billingPortal.sessions.create({
+                customer: stripeCustomerId,
+                return_url: returnUrl,
+            });
+
+            strapi.log.info(`[Service] Created customer portal session for user ${userId}, customer ${stripeCustomerId}`);
+
+            return { 
+                success: true, 
+                url: session.url 
+            };
+        } catch (error: any) {
+            strapi.log.error(`[Service] Error creating customer portal session: ${error.message}`);
+            return { 
+                success: false, 
+                message: error.message || 'Failed to create customer portal session' 
+            };
+        }
+    },
 });
