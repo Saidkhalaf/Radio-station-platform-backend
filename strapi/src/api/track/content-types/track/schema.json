@@ -7,7 +7,7 @@
     "displayName": "Track"
   },
   "options": {
-    "draftAndPublish": true
+    "draftAndPublish": false
   },
   "pluginOptions": {},
   "attributes": {
@@ -26,6 +26,13 @@
       "relation": "oneToMany",
       "target": "api::tracklist-item.tracklist-item",
       "mappedBy": "track_id"
+    },
+    "tracklist_items_import": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "files"
+      ]
     }
   }
 }
