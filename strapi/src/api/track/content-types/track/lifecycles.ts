@@ -7,96 +7,90 @@ type CsvImportState = {
     incomingFileId: number | null
 }
 
-function extractSingleMediaId(value: any): number | null {
+function mediaId(value: any): number | null {
     if (!value) return null
-
     if (typeof value === 'number') return value
-
-    if (Array.isArray(value)) {
-        const first = value[0]
-        if (typeof first === 'number') return first
-        if (first?.id) return Number(first.id)
-    }
+    if (Array.isArray(value)) return mediaId(value[0])
 
     if (typeof value === 'object') {
         if (value.id) return Number(value.id)
-
-        if (Array.isArray(value.connect) && value.connect[0]?.id) {
-            return Number(value.connect[0].id)
-        }
+        if (Array.isArray(value.set)) return mediaId(value.set[0])
+        if (Array.isArray(value.connect)) return mediaId(value.connect[0])
     }
 
     return null
 }
 
-function hasOwn(obj: any, key: string) {
-    return Boolean(obj && Object.prototype.hasOwnProperty.call(obj, key))
+async function existingImportFileId(where: any) {
+    if (where?.documentId) {
+        const track = await strapi.documents('api::track.track').findOne({
+            documentId: String(where.documentId),
+            populate: [IMPORT_FIELD],
+        } as any)
+
+        return Number(track?.[IMPORT_FIELD]?.id ?? track?.[IMPORT_FIELD]?.[0]?.id ?? 0) || null
+    }
+
+    if (where?.id) {
+        const track = await strapi.db.query('api::track.track').findOne({
+            where: { id: Number(where.id) },
+            populate: [IMPORT_FIELD],
+        } as any)
+
+        return Number(track?.[IMPORT_FIELD]?.id ?? track?.[IMPORT_FIELD]?.[0]?.id ?? 0) || null
+    }
+
+    return null
 }
 
-async function runImportIfNeeded(event: any) {
-    const { result, state } = event
-    const csvImport = state?.csvImport as CsvImportState | undefined
+async function runImport(event: any) {
+    const state = event?.state?.csvImport as CsvImportState | undefined
+    const trackId = Number(event?.result?.id ?? 0)
 
-    if (!csvImport?.shouldImport || !csvImport.incomingFileId) return
-    if (!result?.id) return
+    if (!state?.shouldImport || !state.incomingFileId || !trackId) return
 
     await strapi.service('api::track.csv-import').importTracklistFromCsvMedia({
-        trackId: Number(result.id),
-        uploadFileId: csvImport.incomingFileId,
+        trackId,
+        uploadFileId: state.incomingFileId,
     })
 }
 
 export default {
     async beforeCreate(event: any) {
-        const incomingFileId = extractSingleMediaId(event?.params?.data?.[IMPORT_FIELD])
-
-        event.state = event.state || {}
+        event.state ??= {}
         event.state.csvImport = {
-            shouldImport: Boolean(incomingFileId),
-            incomingFileId,
+            shouldImport: Boolean(mediaId(event?.params?.data?.[IMPORT_FIELD])),
+            incomingFileId: mediaId(event?.params?.data?.[IMPORT_FIELD]),
         } satisfies CsvImportState
     },
 
     async afterCreate(event: any) {
-        await runImportIfNeeded(event)
+        await runImport(event)
     },
 
     async beforeUpdate(event: any) {
-        const params = event?.params
-        const where = params?.where
-        const data = params?.data || {}
+        const data = event?.params?.data ?? {}
+        const incomingFileId = Object.prototype.hasOwnProperty.call(data, IMPORT_FIELD)
+            ? mediaId(data[IMPORT_FIELD])
+            : null
 
-        const trackId = where?.id
-        const trackDocumentId = where?.documentId
-
-        event.state = event.state || {}
+        event.state ??= {}
         event.state.csvImport = {
             shouldImport: false,
             incomingFileId: null,
         } satisfies CsvImportState
 
-        if (!trackId || !trackDocumentId) return
-        if (!hasOwn(data, IMPORT_FIELD)) return
+        if (!Object.prototype.hasOwnProperty.call(data, IMPORT_FIELD) || !incomingFileId) return
 
-        const existingTrack = await strapi.documents('api::track.track').findOne({
-            documentId: String(trackDocumentId),
-            populate: [IMPORT_FIELD],
-        } as any)
-
-        const existingFileId =
-            existingTrack?.[IMPORT_FIELD]?.id ??
-            (Array.isArray(existingTrack?.[IMPORT_FIELD]) ? existingTrack[IMPORT_FIELD][0]?.id : null) ??
-            null
-
-        const incomingFileId = extractSingleMediaId(data[IMPORT_FIELD])
+        const currentFileId = await existingImportFileId(event?.params?.where)
 
         event.state.csvImport = {
-            shouldImport: Boolean(incomingFileId) && Number(incomingFileId) !== Number(existingFileId),
+            shouldImport: Number(incomingFileId) !== Number(currentFileId),
             incomingFileId,
         } satisfies CsvImportState
     },
 
     async afterUpdate(event: any) {
-        await runImportIfNeeded(event)
+        await runImport(event)
     },
 }

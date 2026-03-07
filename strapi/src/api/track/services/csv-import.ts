@@ -41,20 +41,57 @@ const TRACK_UID = 'api::track.track'
 const TRACKLIST_UID = 'api::tracklist-item.tracklist-item'
 const UPLOAD_UID = 'plugin::upload.file'
 
+const MONTHS: Record<string, number> = {
+    Jan: 0,
+    Feb: 1,
+    Mar: 2,
+    Apr: 3,
+    May: 4,
+    Jun: 5,
+    Jul: 6,
+    Aug: 7,
+    Sep: 8,
+    Oct: 9,
+    Nov: 10,
+    Dec: 11,
+}
+
+const TIMEZONES: Record<string, number> = {
+    UTC: 0,
+    GMT: 0,
+    CET: 60,
+    CEST: 120,
+}
+
+function text(value: unknown, fallback = '') {
+    const v = String(value ?? '').trim()
+    return v || fallback
+}
+
+function numberValue(value: unknown, fallback = 0) {
+    const n = Number(value)
+    return Number.isFinite(n) ? n : fallback
+}
+
 function stripLeadingSlash(value: string) {
     return value.startsWith('/') ? value.slice(1) : value
 }
 
 async function readCsvText(uploadUrl: string) {
-    const relativePath = stripLeadingSlash(uploadUrl)
-    const absolutePath = path.join(strapi.dirs.static.public, relativePath)
+    const absolutePath = path.join(strapi.dirs.static.public, stripLeadingSlash(uploadUrl))
     return fs.readFile(absolutePath, 'utf8')
 }
 
-function parseCsvText(text: string): CsvRow[] {
+function hasExpectedHeaders(rows: CsvRow[]) {
+    const keys = Object.keys(rows[0] ?? {}).map((k) => k.trim().toLowerCase())
+    return ['title', 'artist', 'album', 'player', 'source', 'started', 'stopped', 'play time', 'playtime', 'play_time']
+        .some((k) => keys.includes(k))
+}
+
+function parseCsvText(textValue: string): CsvRow[] {
     for (const delimiter of [',', ';', '\t']) {
         try {
-            const rows = parse(text, {
+            const rows = parse(textValue, {
                 columns: true,
                 skip_empty_lines: true,
                 bom: true,
@@ -62,48 +99,33 @@ function parseCsvText(text: string): CsvRow[] {
                 delimiter,
             }) as CsvRow[]
 
-            if (rows.length > 0) return rows
-        } catch {
-            // try next delimiter
-        }
+            if (rows.length && hasExpectedHeaders(rows)) return rows
+        } catch {}
     }
 
     return []
 }
 
 function parsePlayTime(value: unknown): number {
-    if (value == null) return 0
-
-    const raw = String(value).trim()
+    const raw = text(value)
     if (!raw) return 0
     if (/^\d+$/.test(raw)) return Number(raw)
 
     const parts = raw.split(':').map(Number)
     if (parts.some(Number.isNaN)) return 0
 
-    if (parts.length === 2) {
-        const [mm, ss] = parts
-        return mm * 60 + ss
-    }
-
-    if (parts.length === 3) {
-        const [hh, mm, ss] = parts
-        return hh * 3600 + mm * 60 + ss
-    }
+    if (parts.length === 2) return parts[0] * 60 + parts[1]
+    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2]
 
     return 0
 }
 
 function parseDjDate(value: unknown): string | null {
-    if (value == null) return null
-
-    const raw = String(value).trim()
+    const raw = text(value)
     if (!raw) return null
 
     const native = new Date(raw)
-    if (!Number.isNaN(native.getTime())) {
-        return native.toISOString()
-    }
+    if (!Number.isNaN(native.getTime())) return native.toISOString()
 
     const match = raw.match(
         /^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+([A-Za-z]{3})\s+(\d{1,2})\s+(\d{2}):(\d{2}):(\d{2})\s+([A-Za-z]+)\s+(\d{4})$/
@@ -112,33 +134,8 @@ function parseDjDate(value: unknown): string | null {
     if (!match) return null
 
     const [, month, day, hh, mm, ss, tz, year] = match
-
-    const monthIndexMap: Record<string, number> = {
-        Jan: 0,
-        Feb: 1,
-        Mar: 2,
-        Apr: 3,
-        May: 4,
-        Jun: 5,
-        Jul: 6,
-        Aug: 7,
-        Sep: 8,
-        Oct: 9,
-        Nov: 10,
-        Dec: 11,
-    }
-
-    const timezoneOffsetMap: Record<string, number> = {
-        UTC: 0,
-        GMT: 0,
-        CET: 60,
-        CEST: 120,
-    }
-
-    const monthIndex = monthIndexMap[month]
-    if (monthIndex === undefined) return null
-
-    const offsetMinutes = timezoneOffsetMap[tz] ?? 0
+    const monthIndex = MONTHS[month]
+    if (monthIndex == null) return null
 
     const utcMs =
         Date.UTC(
@@ -148,8 +145,7 @@ function parseDjDate(value: unknown): string | null {
             Number(hh),
             Number(mm),
             Number(ss)
-        ) -
-        offsetMinutes * 60 * 1000
+        ) - (TIMEZONES[tz] ?? 0) * 60 * 1000
 
     const date = new Date(utcMs)
     return Number.isNaN(date.getTime()) ? null : date.toISOString()
@@ -158,56 +154,52 @@ function parseDjDate(value: unknown): string | null {
 function normalizeRow(row: CsvRow, order: number): NormalizedRow {
     return {
         Order: order,
-        Title: String(row['Title'] ?? row['title'] ?? '').trim(),
-        Artist: String(row['Artist'] ?? row['artist'] ?? '').trim(),
-        Album: String(row['Album'] ?? row['album'] ?? '').trim(),
-        Player: Number(row['Player'] ?? row['player'] ?? 0) || 0,
-        Source: String(row['Source'] ?? row['source'] ?? '').trim(),
-        Started: parseDjDate(row['Started'] ?? row['started'] ?? null),
-        Stopped: parseDjDate(row['Stopped'] ?? row['stopped'] ?? null),
+        Title: text(row['Title'] ?? row['title'], 'No Title'),
+        Artist: text(row['Artist'] ?? row['artist'], 'No Artist'),
+        Album: text(row['Album'] ?? row['album'], 'No Album'),
+        Player: numberValue(row['Player'] ?? row['player'], 0),
+        Source: text(row['Source'] ?? row['source'], 'Unknown Source'),
+        Started: parseDjDate(row['Started'] ?? row['started']),
+        Stopped: parseDjDate(row['Stopped'] ?? row['stopped']),
         PlayTime: parsePlayTime(
             row['Play Time'] ??
             row['PlayTime'] ??
             row['play_time'] ??
-            row['playTime'] ??
-            null
+            row['playTime']
         ),
     }
 }
 
-function isValidRow(row: NormalizedRow) {
-    return Boolean(
-        row.Title &&
-        row.Artist &&
-        row.Album &&
-        row.Source &&
-        row.Started &&
-        row.Stopped
-    )
+function defaultsUsed(row: CsvRow) {
+    return [
+        !text(row['Title'] ?? row['title']) && 'Title',
+        !text(row['Artist'] ?? row['artist']) && 'Artist',
+        !text(row['Album'] ?? row['album']) && 'Album',
+        !text(row['Source'] ?? row['source']) && 'Source',
+    ].filter(Boolean) as string[]
+}
+
+function validateRow(row: NormalizedRow) {
+    const errors = [
+        !row.Started && 'invalid Started',
+        !row.Stopped && 'invalid Stopped',
+    ].filter(Boolean) as string[]
+
+    return { valid: errors.length === 0, errors }
 }
 
 function toIsoOrNull(value: string | Date | null | undefined) {
     if (!value) return null
-
     const date = value instanceof Date ? value : new Date(value)
     return Number.isNaN(date.getTime()) ? null : date.toISOString()
 }
 
-function fingerprintBase(row: {
-    Title: string
-    Artist: string
-    Album: string
-    Player: number
-    Source: string
-    Started: string | null
-    Stopped: string | null
-    PlayTime: number
-}) {
-    return crypto.createHash('sha1').update(JSON.stringify(row)).digest('hex')
+function fingerprint(data: Omit<NormalizedRow, 'Order'>) {
+    return crypto.createHash('sha1').update(JSON.stringify(data)).digest('hex')
 }
 
 function fingerprintRow(row: NormalizedRow) {
-    return fingerprintBase({
+    return fingerprint({
         Title: row.Title,
         Artist: row.Artist,
         Album: row.Album,
@@ -220,38 +212,30 @@ function fingerprintRow(row: NormalizedRow) {
 }
 
 function fingerprintExisting(item: ExistingTracklistItem) {
-    return fingerprintBase({
-        Title: String(item.Title ?? '').trim(),
-        Artist: String(item.Artist ?? '').trim(),
-        Album: String(item.Album ?? '').trim(),
-        Player: Number(item.Player ?? 0) || 0,
-        Source: String(item.Source ?? '').trim(),
+    return fingerprint({
+        Title: text(item.Title, 'No Title'),
+        Artist: text(item.Artist, 'No Artist'),
+        Album: text(item.Album, 'No Album'),
+        Player: numberValue(item.Player, 0),
+        Source: text(item.Source, 'Unknown Source'),
         Started: toIsoOrNull(item.Started),
         Stopped: toIsoOrNull(item.Stopped),
-        PlayTime: Number(item.PlayTime ?? 0) || 0,
+        PlayTime: numberValue(item.PlayTime, 0),
     })
 }
 
 async function getTrackCreatorId(trackId: number) {
     const track = await strapi.db.query(TRACK_UID).findOne({
         where: { id: trackId },
-        populate: {
-            createdBy: {
-                select: ['id'],
-            },
-        },
+        populate: { createdBy: { select: ['id'] } },
     } as any)
 
-    return track?.createdBy?.id ? Number(track.createdBy.id) : null
+    return Number(track?.createdBy?.id ?? 0) || null
 }
 
 async function getExistingTracklistItems(trackId: number): Promise<ExistingTracklistItem[]> {
     const items = await strapi.db.query(TRACKLIST_UID).findMany({
-        where: {
-            track_id: {
-                id: trackId,
-            },
-        },
+        where: { track_id: { id: trackId } },
         select: [
             'id',
             'Order',
@@ -301,83 +285,86 @@ async function updateTracklistItemOrder(itemId: number, order: number, creatorId
         where: { id: itemId },
         data: {
             Order: order,
-            ...(creatorId
-                ? {
-                    updatedBy: creatorId,
-                }
-                : {}),
+            ...(creatorId ? { updatedBy: creatorId } : {}),
         } as any,
     })
 }
 
+const emptyResult = () => ({
+    createdCount: 0,
+    skippedCount: 0,
+    updatedCount: 0,
+    duplicateCount: 0,
+    invalidRows: [] as Array<{ rowNumber: number; errors: string[]; row: NormalizedRow }>,
+})
+
 const csvImportService = {
     async importTracklistFromCsvMedia({ trackId, uploadFileId }: ImportArgs) {
-        const uploadFile = await strapi.documents(UPLOAD_UID).findOne({
-            documentId: String(uploadFileId),
-        } as any).catch(() => null)
+        const uploadFile = await strapi.db.query(UPLOAD_UID).findOne({
+            where: { id: uploadFileId },
+            select: ['id', 'url'],
+        } as any)
 
-        const fallbackUploadFile =
-            uploadFile ??
-            (await strapi.db.query(UPLOAD_UID).findOne({
-                where: { id: uploadFileId },
-                select: ['id', 'url'],
-            } as any))
+        if (!uploadFile?.url) return emptyResult()
 
-        if (!fallbackUploadFile?.url) {
-            return { createdCount: 0, skippedCount: 0, updatedCount: 0 }
-        }
+        const [creatorId, rawRows, existingItems] = await Promise.all([
+            getTrackCreatorId(trackId),
+            readCsvText(String(uploadFile.url)).then(parseCsvText),
+            getExistingTracklistItems(trackId),
+        ])
 
-        const creatorId = await getTrackCreatorId(trackId)
-        const csvText = await readCsvText(String(fallbackUploadFile.url))
-        const rawRows = parseCsvText(csvText)
+        if (!rawRows.length) return emptyResult()
 
-        if (rawRows.length === 0) {
-            return { createdCount: 0, skippedCount: 0, updatedCount: 0 }
-        }
+        const existingByFingerprint = new Map(
+            existingItems.map((item) => [fingerprintExisting(item), item])
+        )
 
-        const existingItems = await getExistingTracklistItems(trackId)
-        const existingByFingerprint = new Map<string, ExistingTracklistItem>()
+        const result = emptyResult()
 
-        for (const item of existingItems) {
-            existingByFingerprint.set(fingerprintExisting(item), item)
-        }
+        for (const [index, rawRow] of rawRows.entries()) {
+            const normalized = normalizeRow(rawRow, index + 1)
+            const validation = validateRow(normalized)
 
-        let createdCount = 0
-        let skippedCount = 0
-        let updatedCount = 0
-
-        for (let index = 0; index < rawRows.length; index++) {
-            const normalized = normalizeRow(rawRows[index], index + 1)
-
-            if (!isValidRow(normalized)) {
-                skippedCount++
+            if (!validation.valid) {
+                result.skippedCount++
+                result.invalidRows.push({
+                    rowNumber: index + 2,
+                    errors: validation.errors,
+                    row: normalized,
+                })
+                strapi.log.warn(`[csv-import] Skipping row ${index + 2}: ${validation.errors.join(', ')}`)
                 continue
             }
 
-            const fingerprint = fingerprintRow(normalized)
-            const existing = existingByFingerprint.get(fingerprint)
+            const usedDefaults = defaultsUsed(rawRow)
+            if (usedDefaults.length) {
+                strapi.log.info(`[csv-import] Row ${index + 2} used defaults for: ${usedDefaults.join(', ')}`)
+            }
+
+            const rowFingerprint = fingerprintRow(normalized)
+            const existing = existingByFingerprint.get(rowFingerprint)
 
             if (existing) {
                 if (Number(existing.Order ?? 0) !== normalized.Order) {
                     await updateTracklistItemOrder(existing.id, normalized.Order, creatorId)
-                    updatedCount++
+                    result.updatedCount++
+                } else {
+                    result.duplicateCount++
                 }
                 continue
             }
 
             const created = await createTracklistItem(trackId, normalized, creatorId)
-
             if (created?.id != null) {
-                existingByFingerprint.set(fingerprint, {
+                existingByFingerprint.set(rowFingerprint, {
                     id: Number(created.id),
                     ...normalized,
                 })
+                result.createdCount++
             }
-
-            createdCount++
         }
 
-        return { createdCount, skippedCount, updatedCount }
+        return result
     },
 }
 
