@@ -129,4 +129,48 @@ export default {
             return ctx.badRequest('Failed to cancel subscription');
         }
     },
+
+    async getCustomerPortalSession(ctx) {
+        // Manual JWT authentication
+        const authHeader = ctx.request.header.authorization;
+        if (!authHeader || !authHeader.startsWith('Bearer ')) {
+            return ctx.unauthorized('No authorization token provided');
+        }
+
+        const token = authHeader.replace('Bearer ', '');
+        
+        try {
+            // Verify JWT token
+            const decoded = await strapi.plugins['users-permissions'].services.jwt.verify(token);
+            
+            // Fetch user
+            const user = await strapi.query('plugin::users-permissions.user').findOne({
+                where: { id: decoded.id },
+            });
+
+            if (!user) {
+                return ctx.unauthorized('User not found');
+            }
+
+            // Create Stripe customer portal session
+            const result = await strapi
+                .service('api::billing.billing')
+                .createCustomerPortalSession({
+                    userId: user.id,
+                    origin: ctx.request.header.origin || process.env.FRONTEND_ORIGIN,
+                });
+
+            if (!result.success) {
+                return ctx.badRequest(result.message || 'Failed to create customer portal session');
+            }
+
+            ctx.body = { 
+                success: true, 
+                url: result.url,
+            };
+        } catch (error) {
+            strapi.log.error('Error creating customer portal session:', error);
+            return ctx.badRequest('Failed to create customer portal session');
+        }
+    },
 };

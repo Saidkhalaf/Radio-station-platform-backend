@@ -4,11 +4,11 @@ POST http://localhost:1337/api/auth/local/register
 Content-Type: application/json
 
 {
-  "username": "omarhammad",
-  "email": "omar@example.com",
+  "username": "SaifQudaih",
+  "email": "saif@example.com",
   "password": "StrongPassword123",
-  "first_name": "Omar",
-  "last_name": "Hammad",
+  "first_name": "Saif",
+  "last_name": "Qudaih",
   "phone_number": "+32465358794"
 }
 
@@ -18,7 +18,7 @@ POST http://localhost:1337/api/auth/local
 Content-Type: application/json
 
 {
-  "identifier": "omar@example.com",
+  "identifier": "saif@example.com",
   "password": "StrongPassword123"
 }
 
@@ -48,3 +48,12 @@ Content-Type: application/json
 POST http://localhost:1337/api/billing/subscription/cancel
 Authorization: Bearer {{auth_token}}
 Content-Type: application/json
+
+
+### Step 6 — Access Stripe Customer Portal (Supporter)
+POST http://localhost:1337/api/billing/customer-portal
+Authorization: Bearer {{auth_token}}
+
+### Expected Result:
+### - HTTP 200 OK
+### - Returns customer portal URL for managing payments
