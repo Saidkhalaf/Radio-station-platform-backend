@@ -1,0 +1,86 @@
+### ============================================
+### Tracklist Order Verification (Supporter)
+### ============================================
+### This verifies that the system provides
+### tracklist information in the correct order
+### including timestamp and track identifiers.
+### ============================================
+
+
+### Step 1 — Authenticate as Supporter
+POST http://localhost:1337/api/auth/local
+Content-Type: application/json
+
+{
+  "identifier": "supporter@gmail.com",
+  "password": "Supporter123"
+}
+
+> {%
+    client.global.set("supporter_jwt", response.body.jwt);
+%}
+
+### Expected Result
+### - HTTP 200
+### - JWT token returned
+
+
+### ============================================
+
+
+### Step 2 — Retrieve ordered tracklist items
+GET http://localhost:1337/api/tracklist-items?sort=Order:asc
+Authorization: Bearer {{supporter_jwt}}
+
+### Expected Result
+### - HTTP 200 OK
+### - TrackListItems returned
+### - Items ordered by "Order"
+### - Each item contains:
+###     Order
+###     Title
+###     Artist
+###     Album
+###     Started
+
+
+### ============================================
+
+
+### Step 3 — Verify tracklist via show structure
+GET http://localhost:1337/api/shows?populate[episodes][populate][track_id][populate]=*
+Authorization: Bearer {{supporter_jwt}}
+
+### Expected Result
+### - HTTP 200 OK
+### - Shows returned
+### - Episodes included
+### - Tracklist items visible under track_id
+### - Tracklist items contain Order, Title, Artist, Started
+
+### Verify system provides ordered tracklist information
+GET http://localhost:1337/api/shows?populate[episodes][populate][track_id][populate]=*
+Authorization: Bearer {{supporter_jwt}}
+
+### Expected result
+### - HTTP 200 OK
+### - Shows returned
+### - Episodes returned
+### - Tracklist items available
+### - Each tracklist item contains:
+###     Order
+###     Title
+###     Artist
+###     Album
+###     Started
+
+
+### ============================================
+
+
+### Step 4 — Verify visitor cannot access tracklist
+GET http://localhost:1337/api/tracklist-items
+
+### Expected Result
+### - HTTP 403 Forbidden
+### - Confirms tracklist is supporter-only content
