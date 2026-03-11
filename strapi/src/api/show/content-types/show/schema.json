@@ -15,10 +15,6 @@
       "type": "string",
       "required": true
     },
-    "Description": {
-      "type": "text",
-      "required": true
-    },
     "episodes": {
       "type": "relation",
       "relation": "oneToMany",
@@ -45,6 +41,12 @@
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::tag.tag"
+    },
+    "artists": {
+      "type": "string"
+    },
+    "Description": {
+      "type": "richtext"
     }
   }
 }
