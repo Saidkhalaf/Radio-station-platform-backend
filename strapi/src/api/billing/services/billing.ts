@@ -56,45 +56,45 @@ function getPeriodFromSubscription(sub: Stripe.Subscription): {
 
 async function findStrapiRoleIdByName(roleName: string): Promise<number | null> {
     const role = await strapi.db.query('plugin::users-permissions.role').findOne({
-        where: { name: roleName },
+        where: {name: roleName},
         select: ['id'],
     });
     return role?.id ?? null;
 }
 
 export default () => ({
-    async createSupporterCheckoutSession({ userId, userEmail, origin }: CreateSessionArgs) {
+    async createSupporterCheckoutSession({userId, userEmail, origin}: CreateSessionArgs) {
         const supporterPriceId = process.env.SUPPORTER_PRICE_ID;
         if (!supporterPriceId) throw new Error('Missing SUPPORTER_PRICE_ID');
 
-        const safeOrigin = origin || process.env.FRONTEND_ORIGIN || 'http://localhost:3000';
+        const safeOrigin = process.env.FRONTEND_ORIGIN || 'http://localhost:3000';
 
-        const successUrl = `${safeOrigin}/supporter/success?session_id={CHECKOUT_SESSION_ID}`;
-        const cancelUrl = `${safeOrigin}/supporter/cancel`;
+        const successUrl = `${safeOrigin}/support?type=subscription&response=success`
+        const cancelUrl = `${safeOrigin}/support?type=subscription&response=cancel`;
 
         const stripe = getStripe();
 
         const session = await stripe.checkout.sessions.create({
             mode: 'subscription',
             payment_method_types: ['card', 'bancontact', 'ideal'],
-            line_items: [{ price: supporterPriceId, quantity: 1 }],
+            line_items: [{price: supporterPriceId, quantity: 1}],
             success_url: successUrl,
             cancel_url: cancelUrl,
             customer_email: userEmail || undefined,
-            metadata: { userId: String(userId) },
+            metadata: {userId: String(userId)},
             subscription_data: {
-                metadata: { userId: String(userId) },
+                metadata: {userId: String(userId)},
             },
         });
 
-        return { sessionId: session.id, url: session.url };
+        return {sessionId: session.id, url: session.url};
     },
 
-    async createDonationCheckoutSession({ userId, userEmail, userName, amount, origin }: CreateDonationSessionArgs) {
-        const safeOrigin = origin || process.env.FRONTEND_ORIGIN || 'http://localhost:3000';
+    async createDonationCheckoutSession({userId, userEmail, userName, amount, origin}: CreateDonationSessionArgs) {
+        const safeOrigin = process.env.FRONTEND_ORIGIN;
 
-        const successUrl = `${safeOrigin}/donation/success?session_id={CHECKOUT_SESSION_ID}`;
-        const cancelUrl = `${safeOrigin}/donation/cancel`;
+        const successUrl = `${safeOrigin}/support?type=donation&response=success`;
+        const cancelUrl = `${safeOrigin}/support?type=donation&response=cancel`;
 
         const stripe = getStripe();
 
@@ -119,7 +119,7 @@ export default () => ({
             success_url: successUrl,
             cancel_url: cancelUrl,
             customer_email: userEmail || undefined,
-            metadata: { 
+            metadata: {
                 userId: String(userId),
                 userName: userName || 'Anonymous',
                 donationType: 'one-time',
@@ -127,7 +127,7 @@ export default () => ({
             },
         });
 
-        return { sessionId: session.id, url: session.url };
+        return {sessionId: session.id, url: session.url};
     },
 
     async createDonationRecord(args: {
@@ -137,16 +137,16 @@ export default () => ({
         amount: number;
         paymentIntentId: string;
     }) {
-        const { userId, userEmail, userName, amount, paymentIntentId } = args;
+        const {userId, userEmail, userName, amount, paymentIntentId} = args;
 
         // Check if donation already exists
         const existing = await strapi.db.query('api::donation.donation').findOne({
-            where: { stripe_payment_intent_id: paymentIntentId },
+            where: {stripe_payment_intent_id: paymentIntentId},
         });
 
         if (existing) {
             strapi.log.info(`Donation with payment intent ${paymentIntentId} already exists`);
-            return { ok: true, alreadyExists: true };
+            return {ok: true, alreadyExists: true};
         }
 
         // Create new donation record
@@ -163,7 +163,7 @@ export default () => ({
         });
 
         strapi.log.info(`Created donation record for user ${userId} with amount ${amount}`);
-        return { ok: true, alreadyExists: false };
+        return {ok: true, alreadyExists: false};
     },
 
     async upsertSubscriptionAndSyncStrapiRole(args: {
@@ -172,13 +172,13 @@ export default () => ({
         subscription: Stripe.Subscription;
         supporterStatus: SupporterStatus;
     }) {
-        const { userId, subscription: sub, supporterStatus } = args;
+        const {userId, subscription: sub, supporterStatus} = args;
 
-        const { periodStartSec, periodEndSec } = getPeriodFromSubscription(sub);
+        const {periodStartSec, periodEndSec} = getPeriodFromSubscription(sub);
 
         // Check if subscription already exists
         const existing = await strapi.db.query('api::subscription.subscription').findOne({
-            where: { stripe_subscription_id: sub.id },
+            where: {stripe_subscription_id: sub.id},
         });
 
         const payload = {
@@ -206,8 +206,8 @@ export default () => ({
 
         const supporterRoleId = await findStrapiRoleIdByName('Supporter');
         const authenticatedRoleId = await findStrapiRoleIdByName('Authenticated');
-        strapi.log.info(`supporterRoleId: ${supporterRoleId}` )
-        strapi.log.info(`authenticatedRoleId: ${authenticatedRoleId}` )
+        strapi.log.info(`supporterRoleId: ${supporterRoleId}`)
+        strapi.log.info(`authenticatedRoleId: ${authenticatedRoleId}`)
 
         if (!supporterRoleId) throw new Error('Missing Strapi role: Supporter');
         if (!authenticatedRoleId) throw new Error('Missing Strapi role: Authenticated');
@@ -215,28 +215,28 @@ export default () => ({
         const targetRoleId = supporterStatus === 'ACTIVE' ? supporterRoleId : authenticatedRoleId;
 
         await strapi.entityService.update('plugin::users-permissions.user', userId as any, {
-            data: { role: targetRoleId },
+            data: {role: targetRoleId},
         });
 
-        return { ok: true };
+        return {ok: true};
     },
 
     async cancelUserSubscription(args: { userId: string | number }) {
-        const { userId } = args;
+        const {userId} = args;
 
         // Find active subscription for this user
         const subscription = await strapi.db.query('api::subscription.subscription').findOne({
-            where: { user_id: userId },
-            orderBy: { createdAt: 'desc' },
+            where: {user_id: userId},
+            orderBy: {createdAt: 'desc'},
         });
 
         if (!subscription) {
-            return { success: false, message: 'No active subscription found' };
+            return {success: false, message: 'No active subscription found'};
         }
 
         const stripeSubscriptionId = subscription.stripe_subscription_id;
         if (!stripeSubscriptionId) {
-            return { success: false, message: 'No Stripe subscription ID found' };
+            return {success: false, message: 'No Stripe subscription ID found'};
         }
 
         try {
@@ -259,14 +259,14 @@ export default () => ({
             // Note: We don't change the user role yet - they keep supporter status until period ends
             // The webhook will handle role change when subscription actually ends
 
-            return { 
-                success: true, 
+            return {
+                success: true,
                 cancelAtPeriodEnd: true,
                 periodEnd: subscription.period_end,
             };
         } catch (error: any) {
             strapi.log.error(`[Service] Error cancelling subscription: ${error.message}`);
-            return { success: false, message: error.message || 'Failed to cancel subscription in Stripe' };
+            return {success: false, message: error.message || 'Failed to cancel subscription in Stripe'};
         }
     },
 
@@ -274,24 +274,24 @@ export default () => ({
         userId: string | number;
         origin?: string | null;
     }) {
-        const { userId, origin } = args;
+        const {userId, origin} = args;
 
         // Find user's subscription to get stripe_customer_id
         const subscription = await strapi.db.query('api::subscription.subscription').findOne({
-            where: { user_id: userId },
-            orderBy: { createdAt: 'desc' },
+            where: {user_id: userId},
+            orderBy: {createdAt: 'desc'},
         });
 
         if (!subscription || !subscription.stripe_customer_id) {
-            return { 
-                success: false, 
-                message: 'No active subscription or Stripe customer found. You need to be a supporter to access the customer portal.' 
+            return {
+                success: false,
+                message: 'No active subscription or Stripe customer found. You need to be a supporter to access the customer portal.'
             };
         }
 
         const stripeCustomerId = subscription.stripe_customer_id;
-        const safeOrigin = origin || process.env.FRONTEND_ORIGIN || 'http://localhost:3000';
-        const returnUrl = `${safeOrigin}/supporter/portal`;
+        const safeOrigin = process.env.FRONTEND_ORIGIN || 'http://localhost:3000';
+        const returnUrl = `${safeOrigin}/support`;
 
         try {
             const stripe = getStripe();
@@ -304,15 +304,15 @@ export default () => ({
 
             strapi.log.info(`[Service] Created customer portal session for user ${userId}, customer ${stripeCustomerId}`);
 
-            return { 
-                success: true, 
-                url: session.url 
+            return {
+                success: true,
+                url: session.url
             };
         } catch (error: any) {
             strapi.log.error(`[Service] Error creating customer portal session: ${error.message}`);
-            return { 
-                success: false, 
-                message: error.message || 'Failed to create customer portal session' 
+            return {
+                success: false,
+                message: error.message || 'Failed to create customer portal session'
             };
         }
     },
