@@ -25,6 +25,31 @@
       "relation": "oneToOne",
       "target": "api::track.track",
       "mappedBy": "episode_id"
+    },
+    "media_links": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::media-link.media-link"
+    },
+    "Description": {
+      "type": "text"
+    },
+    "StartTime": {
+      "type": "datetime",
+      "required": true
+    },
+    "EndTime": {
+      "type": "datetime"
+    },
+    "Image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
     }
   }
 }

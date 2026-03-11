@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "media_links",
+  "info": {
+    "singularName": "media-link",
+    "pluralName": "media-links",
+    "displayName": "Media Link"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Type": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "youtube",
+        "mixcloud",
+        "soundcloud",
+        "vimeo",
+        "spotify"
+      ]
+    },
+    "url": {
+      "type": "customField",
+      "customField": "plugin::oembed.oembed"
+    },
+    "Title": {
+      "type": "string"
+    }
+  }
+}
