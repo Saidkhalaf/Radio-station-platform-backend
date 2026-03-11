@@ -459,7 +459,7 @@
                             "type": "string"
                           },
                           "publishedAt": {
-                            "default": "2026-03-11T14:53:38.228Z",
+                            "default": "2026-03-11T15:15:46.469Z",
                             "type": "string"
                           },
                           "userId": {
@@ -539,7 +539,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.231Z",
+                                "default": "2026-03-11T15:15:46.479Z",
                                 "type": "string"
                               },
                               "role": {
@@ -576,7 +576,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.235Z",
+                                    "default": "2026-03-11T15:15:46.485Z",
                                     "type": "string"
                                   },
                                   "permissions": {
@@ -609,7 +609,7 @@
                                           "type": "string"
                                         },
                                         "publishedAt": {
-                                          "default": "2026-03-11T14:53:38.236Z",
+                                          "default": "2026-03-11T15:15:46.488Z",
                                           "type": "string"
                                         },
                                         "role": {}
@@ -806,7 +806,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.247Z",
+                          "default": "2026-03-11T15:15:46.504Z",
                           "type": "string"
                         },
                         "userId": {
@@ -886,7 +886,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.231Z",
+                              "default": "2026-03-11T15:15:46.479Z",
                               "type": "string"
                             },
                             "role": {
@@ -923,7 +923,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.235Z",
+                                  "default": "2026-03-11T15:15:46.485Z",
                                   "type": "string"
                                 },
                                 "permissions": {
@@ -956,7 +956,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.236Z",
+                                        "default": "2026-03-11T15:15:46.488Z",
                                         "type": "string"
                                       },
                                       "role": {}
@@ -1068,7 +1068,7 @@
                         "type": "string"
                       },
                       "publishedAt": {
-                        "default": "2026-03-11T14:53:38.245Z",
+                        "default": "2026-03-11T15:15:46.502Z",
                         "type": "string"
                       },
                       "userId": {
@@ -1334,7 +1334,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.241Z",
+                          "default": "2026-03-11T15:15:46.496Z",
                           "type": "string"
                         },
                         "userId": {
@@ -1414,7 +1414,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.231Z",
+                              "default": "2026-03-11T15:15:46.479Z",
                               "type": "string"
                             },
                             "role": {
@@ -1451,7 +1451,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.235Z",
+                                  "default": "2026-03-11T15:15:46.485Z",
                                   "type": "string"
                                 },
                                 "permissions": {
@@ -1484,7 +1484,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.236Z",
+                                        "default": "2026-03-11T15:15:46.488Z",
                                         "type": "string"
                                       },
                                       "role": {}
@@ -1691,7 +1691,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.252Z",
+                          "default": "2026-03-11T15:15:46.509Z",
                           "type": "string"
                         },
                         "userId": {
@@ -1771,7 +1771,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.231Z",
+                              "default": "2026-03-11T15:15:46.479Z",
                               "type": "string"
                             },
                             "role": {
@@ -1808,7 +1808,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.235Z",
+                                  "default": "2026-03-11T15:15:46.485Z",
                                   "type": "string"
                                 },
                                 "permissions": {
@@ -1841,7 +1841,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.236Z",
+                                        "default": "2026-03-11T15:15:46.488Z",
                                         "type": "string"
                                       },
                                       "role": {}
@@ -1953,7 +1953,7 @@
                         "type": "string"
                       },
                       "publishedAt": {
-                        "default": "2026-03-11T14:53:38.251Z",
+                        "default": "2026-03-11T15:15:46.507Z",
                         "type": "string"
                       },
                       "userId": {
@@ -2120,7 +2120,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.255Z",
+                          "default": "2026-03-11T15:15:46.511Z",
                           "type": "string"
                         },
                         "userId": {
@@ -2200,7 +2200,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.231Z",
+                              "default": "2026-03-11T15:15:46.479Z",
                               "type": "string"
                             },
                             "role": {
@@ -2237,7 +2237,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.235Z",
+                                  "default": "2026-03-11T15:15:46.485Z",
                                   "type": "string"
                                 },
                                 "permissions": {
@@ -2270,7 +2270,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.236Z",
+                                        "default": "2026-03-11T15:15:46.488Z",
                                         "type": "string"
                                       },
                                       "role": {}
@@ -2666,7 +2666,7 @@
                             "type": "string"
                           },
                           "publishedAt": {
-                            "default": "2026-03-11T14:53:38.261Z",
+                            "default": "2026-03-11T15:15:46.517Z",
                             "type": "string"
                           },
                           "showId": {
@@ -2690,13 +2690,16 @@
                               "Title": {
                                 "type": "string"
                               },
-                              "Description": {
-                                "type": "string"
-                              },
                               "Start": {
                                 "type": "string"
                               },
                               "Ends": {
+                                "type": "string"
+                              },
+                              "artists": {
+                                "type": "string"
+                              },
+                              "Description": {
                                 "type": "string"
                               },
                               "createdAt": {
@@ -2706,7 +2709,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.265Z",
+                                "default": "2026-03-11T15:15:46.519Z",
                                 "type": "string"
                               },
                               "episodes": {
@@ -2748,7 +2751,7 @@
                                       "type": "string"
                                     },
                                     "publishedAt": {
-                                      "default": "2026-03-11T14:53:38.266Z",
+                                      "default": "2026-03-11T15:15:46.523Z",
                                       "type": "string"
                                     },
                                     "showId": {},
@@ -2780,7 +2783,7 @@
                                           "type": "string"
                                         },
                                         "publishedAt": {
-                                          "default": "2026-03-11T14:53:38.273Z",
+                                          "default": "2026-03-11T15:15:46.525Z",
                                           "type": "string"
                                         },
                                         "episode_id": {},
@@ -2844,7 +2847,7 @@
                                                 "type": "string"
                                               },
                                               "publishedAt": {
-                                                "default": "2026-03-11T14:53:38.276Z",
+                                                "default": "2026-03-11T15:15:46.527Z",
                                                 "type": "string"
                                               },
                                               "track_id": {}
@@ -2934,7 +2937,7 @@
                                               "type": "string"
                                             },
                                             "publishedAt": {
-                                              "default": "2026-03-11T14:53:38.280Z",
+                                              "default": "2026-03-11T15:15:46.531Z",
                                               "type": "string"
                                             },
                                             "related": {}
@@ -3003,7 +3006,7 @@
                                             "type": "string"
                                           },
                                           "publishedAt": {
-                                            "default": "2026-03-11T14:53:38.282Z",
+                                            "default": "2026-03-11T15:15:46.532Z",
                                             "type": "string"
                                           }
                                         },
@@ -3084,7 +3087,7 @@
                                           "type": "string"
                                         },
                                         "publishedAt": {
-                                          "default": "2026-03-11T14:53:38.280Z",
+                                          "default": "2026-03-11T15:15:46.531Z",
                                           "type": "string"
                                         },
                                         "related": {}
@@ -3181,7 +3184,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.280Z",
+                                    "default": "2026-03-11T15:15:46.531Z",
                                     "type": "string"
                                   },
                                   "related": {}
@@ -3230,7 +3233,7 @@
                                       "type": "string"
                                     },
                                     "publishedAt": {
-                                      "default": "2026-03-11T14:53:38.284Z",
+                                      "default": "2026-03-11T15:15:46.534Z",
                                       "type": "string"
                                     }
                                   },
@@ -3247,7 +3250,6 @@
                               "documentId",
                               "id",
                               "Title",
-                              "Description",
                               "publishedAt"
                             ],
                             "additionalProperties": false
@@ -3280,7 +3282,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.273Z",
+                                "default": "2026-03-11T15:15:46.525Z",
                                 "type": "string"
                               },
                               "episode_id": {},
@@ -3344,7 +3346,7 @@
                                       "type": "string"
                                     },
                                     "publishedAt": {
-                                      "default": "2026-03-11T14:53:38.276Z",
+                                      "default": "2026-03-11T15:15:46.527Z",
                                       "type": "string"
                                     },
                                     "track_id": {}
@@ -3434,7 +3436,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.280Z",
+                                    "default": "2026-03-11T15:15:46.531Z",
                                     "type": "string"
                                   },
                                   "related": {}
@@ -3503,7 +3505,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.282Z",
+                                  "default": "2026-03-11T15:15:46.532Z",
                                   "type": "string"
                                 }
                               },
@@ -3584,7 +3586,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.280Z",
+                                "default": "2026-03-11T15:15:46.531Z",
                                 "type": "string"
                               },
                               "related": {}
@@ -3767,7 +3769,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.291Z",
+                          "default": "2026-03-11T15:15:46.540Z",
                           "type": "string"
                         },
                         "showId": {
@@ -3791,13 +3793,16 @@
                             "Title": {
                               "type": "string"
                             },
-                            "Description": {
-                              "type": "string"
-                            },
                             "Start": {
                               "type": "string"
                             },
                             "Ends": {
+                              "type": "string"
+                            },
+                            "artists": {
+                              "type": "string"
+                            },
+                            "Description": {
                               "type": "string"
                             },
                             "createdAt": {
@@ -3807,7 +3812,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.265Z",
+                              "default": "2026-03-11T15:15:46.519Z",
                               "type": "string"
                             },
                             "episodes": {
@@ -3849,7 +3854,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.266Z",
+                                    "default": "2026-03-11T15:15:46.523Z",
                                     "type": "string"
                                   },
                                   "showId": {},
@@ -3881,7 +3886,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.273Z",
+                                        "default": "2026-03-11T15:15:46.525Z",
                                         "type": "string"
                                       },
                                       "episode_id": {},
@@ -3945,7 +3950,7 @@
                                               "type": "string"
                                             },
                                             "publishedAt": {
-                                              "default": "2026-03-11T14:53:38.276Z",
+                                              "default": "2026-03-11T15:15:46.527Z",
                                               "type": "string"
                                             },
                                             "track_id": {}
@@ -4035,7 +4040,7 @@
                                             "type": "string"
                                           },
                                           "publishedAt": {
-                                            "default": "2026-03-11T14:53:38.280Z",
+                                            "default": "2026-03-11T15:15:46.531Z",
                                             "type": "string"
                                           },
                                           "related": {}
@@ -4104,7 +4109,7 @@
                                           "type": "string"
                                         },
                                         "publishedAt": {
-                                          "default": "2026-03-11T14:53:38.282Z",
+                                          "default": "2026-03-11T15:15:46.532Z",
                                           "type": "string"
                                         }
                                       },
@@ -4185,7 +4190,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.280Z",
+                                        "default": "2026-03-11T15:15:46.531Z",
                                         "type": "string"
                                       },
                                       "related": {}
@@ -4282,7 +4287,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.280Z",
+                                  "default": "2026-03-11T15:15:46.531Z",
                                   "type": "string"
                                 },
                                 "related": {}
@@ -4331,7 +4336,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.284Z",
+                                    "default": "2026-03-11T15:15:46.534Z",
                                     "type": "string"
                                   }
                                 },
@@ -4348,7 +4353,6 @@
                             "documentId",
                             "id",
                             "Title",
-                            "Description",
                             "publishedAt"
                           ],
                           "additionalProperties": false
@@ -4381,7 +4385,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.273Z",
+                              "default": "2026-03-11T15:15:46.525Z",
                               "type": "string"
                             },
                             "episode_id": {},
@@ -4445,7 +4449,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.276Z",
+                                    "default": "2026-03-11T15:15:46.527Z",
                                     "type": "string"
                                   },
                                   "track_id": {}
@@ -4535,7 +4539,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.280Z",
+                                  "default": "2026-03-11T15:15:46.531Z",
                                   "type": "string"
                                 },
                                 "related": {}
@@ -4604,7 +4608,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.282Z",
+                                "default": "2026-03-11T15:15:46.532Z",
                                 "type": "string"
                               }
                             },
@@ -4685,7 +4689,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.280Z",
+                              "default": "2026-03-11T15:15:46.531Z",
                               "type": "string"
                             },
                             "related": {}
@@ -4764,7 +4768,7 @@
                         "type": "string"
                       },
                       "publishedAt": {
-                        "default": "2026-03-11T14:53:38.290Z",
+                        "default": "2026-03-11T15:15:46.539Z",
                         "type": "string"
                       },
                       "showId": {
@@ -5049,7 +5053,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.287Z",
+                          "default": "2026-03-11T15:15:46.537Z",
                           "type": "string"
                         },
                         "showId": {
@@ -5073,13 +5077,16 @@
                             "Title": {
                               "type": "string"
                             },
-                            "Description": {
-                              "type": "string"
-                            },
                             "Start": {
                               "type": "string"
                             },
                             "Ends": {
+                              "type": "string"
+                            },
+                            "artists": {
+                              "type": "string"
+                            },
+                            "Description": {
                               "type": "string"
                             },
                             "createdAt": {
@@ -5089,7 +5096,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.265Z",
+                              "default": "2026-03-11T15:15:46.519Z",
                               "type": "string"
                             },
                             "episodes": {
@@ -5131,7 +5138,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.266Z",
+                                    "default": "2026-03-11T15:15:46.523Z",
                                     "type": "string"
                                   },
                                   "showId": {},
@@ -5163,7 +5170,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.273Z",
+                                        "default": "2026-03-11T15:15:46.525Z",
                                         "type": "string"
                                       },
                                       "episode_id": {},
@@ -5227,7 +5234,7 @@
                                               "type": "string"
                                             },
                                             "publishedAt": {
-                                              "default": "2026-03-11T14:53:38.276Z",
+                                              "default": "2026-03-11T15:15:46.527Z",
                                               "type": "string"
                                             },
                                             "track_id": {}
@@ -5317,7 +5324,7 @@
                                             "type": "string"
                                           },
                                           "publishedAt": {
-                                            "default": "2026-03-11T14:53:38.280Z",
+                                            "default": "2026-03-11T15:15:46.531Z",
                                             "type": "string"
                                           },
                                           "related": {}
@@ -5386,7 +5393,7 @@
                                           "type": "string"
                                         },
                                         "publishedAt": {
-                                          "default": "2026-03-11T14:53:38.282Z",
+                                          "default": "2026-03-11T15:15:46.532Z",
                                           "type": "string"
                                         }
                                       },
@@ -5467,7 +5474,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.280Z",
+                                        "default": "2026-03-11T15:15:46.531Z",
                                         "type": "string"
                                       },
                                       "related": {}
@@ -5564,7 +5571,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.280Z",
+                                  "default": "2026-03-11T15:15:46.531Z",
                                   "type": "string"
                                 },
                                 "related": {}
@@ -5613,7 +5620,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.284Z",
+                                    "default": "2026-03-11T15:15:46.534Z",
                                     "type": "string"
                                   }
                                 },
@@ -5630,7 +5637,6 @@
                             "documentId",
                             "id",
                             "Title",
-                            "Description",
                             "publishedAt"
                           ],
                           "additionalProperties": false
@@ -5663,7 +5669,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.273Z",
+                              "default": "2026-03-11T15:15:46.525Z",
                               "type": "string"
                             },
                             "episode_id": {},
@@ -5727,7 +5733,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.276Z",
+                                    "default": "2026-03-11T15:15:46.527Z",
                                     "type": "string"
                                   },
                                   "track_id": {}
@@ -5817,7 +5823,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.280Z",
+                                  "default": "2026-03-11T15:15:46.531Z",
                                   "type": "string"
                                 },
                                 "related": {}
@@ -5886,7 +5892,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.282Z",
+                                "default": "2026-03-11T15:15:46.532Z",
                                 "type": "string"
                               }
                             },
@@ -5967,7 +5973,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.280Z",
+                              "default": "2026-03-11T15:15:46.531Z",
                               "type": "string"
                             },
                             "related": {}
@@ -6160,7 +6166,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.294Z",
+                          "default": "2026-03-11T15:15:46.544Z",
                           "type": "string"
                         },
                         "showId": {
@@ -6184,13 +6190,16 @@
                             "Title": {
                               "type": "string"
                             },
-                            "Description": {
-                              "type": "string"
-                            },
                             "Start": {
                               "type": "string"
                             },
                             "Ends": {
+                              "type": "string"
+                            },
+                            "artists": {
+                              "type": "string"
+                            },
+                            "Description": {
                               "type": "string"
                             },
                             "createdAt": {
@@ -6200,7 +6209,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.265Z",
+                              "default": "2026-03-11T15:15:46.519Z",
                               "type": "string"
                             },
                             "episodes": {
@@ -6242,7 +6251,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.266Z",
+                                    "default": "2026-03-11T15:15:46.523Z",
                                     "type": "string"
                                   },
                                   "showId": {},
@@ -6274,7 +6283,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.273Z",
+                                        "default": "2026-03-11T15:15:46.525Z",
                                         "type": "string"
                                       },
                                       "episode_id": {},
@@ -6338,7 +6347,7 @@
                                               "type": "string"
                                             },
                                             "publishedAt": {
-                                              "default": "2026-03-11T14:53:38.276Z",
+                                              "default": "2026-03-11T15:15:46.527Z",
                                               "type": "string"
                                             },
                                             "track_id": {}
@@ -6428,7 +6437,7 @@
                                             "type": "string"
                                           },
                                           "publishedAt": {
-                                            "default": "2026-03-11T14:53:38.280Z",
+                                            "default": "2026-03-11T15:15:46.531Z",
                                             "type": "string"
                                           },
                                           "related": {}
@@ -6497,7 +6506,7 @@
                                           "type": "string"
                                         },
                                         "publishedAt": {
-                                          "default": "2026-03-11T14:53:38.282Z",
+                                          "default": "2026-03-11T15:15:46.532Z",
                                           "type": "string"
                                         }
                                       },
@@ -6578,7 +6587,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.280Z",
+                                        "default": "2026-03-11T15:15:46.531Z",
                                         "type": "string"
                                       },
                                       "related": {}
@@ -6675,7 +6684,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.280Z",
+                                  "default": "2026-03-11T15:15:46.531Z",
                                   "type": "string"
                                 },
                                 "related": {}
@@ -6724,7 +6733,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.284Z",
+                                    "default": "2026-03-11T15:15:46.534Z",
                                     "type": "string"
                                   }
                                 },
@@ -6741,7 +6750,6 @@
                             "documentId",
                             "id",
                             "Title",
-                            "Description",
                             "publishedAt"
                           ],
                           "additionalProperties": false
@@ -6774,7 +6782,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.273Z",
+                              "default": "2026-03-11T15:15:46.525Z",
                               "type": "string"
                             },
                             "episode_id": {},
@@ -6838,7 +6846,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.276Z",
+                                    "default": "2026-03-11T15:15:46.527Z",
                                     "type": "string"
                                   },
                                   "track_id": {}
@@ -6928,7 +6936,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.280Z",
+                                  "default": "2026-03-11T15:15:46.531Z",
                                   "type": "string"
                                 },
                                 "related": {}
@@ -6997,7 +7005,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.282Z",
+                                "default": "2026-03-11T15:15:46.532Z",
                                 "type": "string"
                               }
                             },
@@ -7078,7 +7086,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.280Z",
+                              "default": "2026-03-11T15:15:46.531Z",
                               "type": "string"
                             },
                             "related": {}
@@ -7157,7 +7165,7 @@
                         "type": "string"
                       },
                       "publishedAt": {
-                        "default": "2026-03-11T14:53:38.293Z",
+                        "default": "2026-03-11T15:15:46.542Z",
                         "type": "string"
                       },
                       "showId": {
@@ -7351,7 +7359,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.302Z",
+                          "default": "2026-03-11T15:15:46.551Z",
                           "type": "string"
                         },
                         "showId": {
@@ -7375,13 +7383,16 @@
                             "Title": {
                               "type": "string"
                             },
-                            "Description": {
-                              "type": "string"
-                            },
                             "Start": {
                               "type": "string"
                             },
                             "Ends": {
+                              "type": "string"
+                            },
+                            "artists": {
+                              "type": "string"
+                            },
+                            "Description": {
                               "type": "string"
                             },
                             "createdAt": {
@@ -7391,7 +7402,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.265Z",
+                              "default": "2026-03-11T15:15:46.519Z",
                               "type": "string"
                             },
                             "episodes": {
@@ -7433,7 +7444,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.266Z",
+                                    "default": "2026-03-11T15:15:46.523Z",
                                     "type": "string"
                                   },
                                   "showId": {},
@@ -7465,7 +7476,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.273Z",
+                                        "default": "2026-03-11T15:15:46.525Z",
                                         "type": "string"
                                       },
                                       "episode_id": {},
@@ -7529,7 +7540,7 @@
                                               "type": "string"
                                             },
                                             "publishedAt": {
-                                              "default": "2026-03-11T14:53:38.276Z",
+                                              "default": "2026-03-11T15:15:46.527Z",
                                               "type": "string"
                                             },
                                             "track_id": {}
@@ -7619,7 +7630,7 @@
                                             "type": "string"
                                           },
                                           "publishedAt": {
-                                            "default": "2026-03-11T14:53:38.280Z",
+                                            "default": "2026-03-11T15:15:46.531Z",
                                             "type": "string"
                                           },
                                           "related": {}
@@ -7688,7 +7699,7 @@
                                           "type": "string"
                                         },
                                         "publishedAt": {
-                                          "default": "2026-03-11T14:53:38.282Z",
+                                          "default": "2026-03-11T15:15:46.532Z",
                                           "type": "string"
                                         }
                                       },
@@ -7769,7 +7780,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.280Z",
+                                        "default": "2026-03-11T15:15:46.531Z",
                                         "type": "string"
                                       },
                                       "related": {}
@@ -7866,7 +7877,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.280Z",
+                                  "default": "2026-03-11T15:15:46.531Z",
                                   "type": "string"
                                 },
                                 "related": {}
@@ -7915,7 +7926,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.284Z",
+                                    "default": "2026-03-11T15:15:46.534Z",
                                     "type": "string"
                                   }
                                 },
@@ -7932,7 +7943,6 @@
                             "documentId",
                             "id",
                             "Title",
-                            "Description",
                             "publishedAt"
                           ],
                           "additionalProperties": false
@@ -7965,7 +7975,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.273Z",
+                              "default": "2026-03-11T15:15:46.525Z",
                               "type": "string"
                             },
                             "episode_id": {},
@@ -8029,7 +8039,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.276Z",
+                                    "default": "2026-03-11T15:15:46.527Z",
                                     "type": "string"
                                   },
                                   "track_id": {}
@@ -8119,7 +8129,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.280Z",
+                                  "default": "2026-03-11T15:15:46.531Z",
                                   "type": "string"
                                 },
                                 "related": {}
@@ -8188,7 +8198,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.282Z",
+                                "default": "2026-03-11T15:15:46.532Z",
                                 "type": "string"
                               }
                             },
@@ -8269,7 +8279,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.280Z",
+                              "default": "2026-03-11T15:15:46.531Z",
                               "type": "string"
                             },
                             "related": {}
@@ -8609,7 +8619,7 @@
                             "type": "string"
                           },
                           "publishedAt": {
-                            "default": "2026-03-11T14:53:38.308Z",
+                            "default": "2026-03-11T15:15:46.556Z",
                             "type": "string"
                           }
                         },
@@ -8753,7 +8763,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.313Z",
+                          "default": "2026-03-11T15:15:46.560Z",
                           "type": "string"
                         }
                       },
@@ -8818,7 +8828,7 @@
                         "type": "string"
                       },
                       "publishedAt": {
-                        "default": "2026-03-11T14:53:44.431Z",
+                        "default": "2026-03-11T15:15:49.451Z",
                         "type": "string"
                       }
                     },
@@ -9056,7 +9066,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.311Z",
+                          "default": "2026-03-11T15:15:46.558Z",
                           "type": "string"
                         }
                       },
@@ -9210,7 +9220,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.316Z",
+                          "default": "2026-03-11T15:15:46.563Z",
                           "type": "string"
                         }
                       },
@@ -9275,7 +9285,7 @@
                         "type": "string"
                       },
                       "publishedAt": {
-                        "default": "2026-03-11T14:53:38.315Z",
+                        "default": "2026-03-11T15:15:46.562Z",
                         "type": "string"
                       }
                     },
@@ -9426,7 +9436,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.317Z",
+                          "default": "2026-03-11T15:15:46.564Z",
                           "type": "string"
                         }
                       },
@@ -9484,9 +9494,10 @@
                 "type": "string",
                 "enum": [
                   "Title",
-                  "Description",
                   "Start",
                   "Ends",
+                  "artists",
+                  "Description",
                   "createdAt",
                   "updatedAt",
                   "publishedAt"
@@ -9506,9 +9517,10 @@
                 "type": "string",
                 "enum": [
                   "Title",
-                  "Description",
                   "Start",
                   "Ends",
+                  "artists",
+                  "Description",
                   "createdAt",
                   "updatedAt",
                   "publishedAt"
@@ -9603,9 +9615,10 @@
                   "type": "string",
                   "enum": [
                     "Title",
-                    "Description",
                     "Start",
                     "Ends",
+                    "artists",
+                    "Description",
                     "createdAt",
                     "updatedAt",
                     "publishedAt"
@@ -9617,9 +9630,10 @@
                     "type": "string",
                     "enum": [
                       "Title",
-                      "Description",
                       "Start",
                       "Ends",
+                      "artists",
+                      "Description",
                       "createdAt",
                       "updatedAt",
                       "publishedAt"
@@ -9632,9 +9646,10 @@
                     "type": "string",
                     "enum": [
                       "Title",
-                      "Description",
                       "Start",
                       "Ends",
+                      "artists",
+                      "Description",
                       "createdAt",
                       "updatedAt",
                       "publishedAt"
@@ -9656,9 +9671,10 @@
                       "type": "string",
                       "enum": [
                         "Title",
-                        "Description",
                         "Start",
                         "Ends",
+                        "artists",
+                        "Description",
                         "createdAt",
                         "updatedAt",
                         "publishedAt"
@@ -9760,13 +9776,16 @@
                           "Title": {
                             "type": "string"
                           },
-                          "Description": {
-                            "type": "string"
-                          },
                           "Start": {
                             "type": "string"
                           },
                           "Ends": {
+                            "type": "string"
+                          },
+                          "artists": {
+                            "type": "string"
+                          },
+                          "Description": {
                             "type": "string"
                           },
                           "createdAt": {
@@ -9776,7 +9795,7 @@
                             "type": "string"
                           },
                           "publishedAt": {
-                            "default": "2026-03-11T14:53:38.328Z",
+                            "default": "2026-03-11T15:15:46.572Z",
                             "type": "string"
                           },
                           "episodes": {
@@ -9818,7 +9837,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.266Z",
+                                  "default": "2026-03-11T15:15:46.523Z",
                                   "type": "string"
                                 },
                                 "showId": {},
@@ -9850,7 +9869,7 @@
                                       "type": "string"
                                     },
                                     "publishedAt": {
-                                      "default": "2026-03-11T14:53:38.273Z",
+                                      "default": "2026-03-11T15:15:46.525Z",
                                       "type": "string"
                                     },
                                     "episode_id": {},
@@ -9914,7 +9933,7 @@
                                             "type": "string"
                                           },
                                           "publishedAt": {
-                                            "default": "2026-03-11T14:53:38.276Z",
+                                            "default": "2026-03-11T15:15:46.527Z",
                                             "type": "string"
                                           },
                                           "track_id": {}
@@ -10004,7 +10023,7 @@
                                           "type": "string"
                                         },
                                         "publishedAt": {
-                                          "default": "2026-03-11T14:53:38.280Z",
+                                          "default": "2026-03-11T15:15:46.531Z",
                                           "type": "string"
                                         },
                                         "related": {}
@@ -10073,7 +10092,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.282Z",
+                                        "default": "2026-03-11T15:15:46.532Z",
                                         "type": "string"
                                       }
                                     },
@@ -10154,7 +10173,7 @@
                                       "type": "string"
                                     },
                                     "publishedAt": {
-                                      "default": "2026-03-11T14:53:38.280Z",
+                                      "default": "2026-03-11T15:15:46.531Z",
                                       "type": "string"
                                     },
                                     "related": {}
@@ -10251,7 +10270,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.280Z",
+                                "default": "2026-03-11T15:15:46.531Z",
                                 "type": "string"
                               },
                               "related": {}
@@ -10300,7 +10319,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.284Z",
+                                  "default": "2026-03-11T15:15:46.534Z",
                                   "type": "string"
                                 }
                               },
@@ -10317,7 +10336,6 @@
                           "documentId",
                           "id",
                           "Title",
-                          "Description",
                           "publishedAt"
                         ],
                         "additionalProperties": false
@@ -10367,9 +10385,10 @@
                 "type": "string",
                 "enum": [
                   "Title",
-                  "Description",
                   "Start",
                   "Ends",
+                  "artists",
+                  "Description",
                   "createdAt",
                   "updatedAt",
                   "publishedAt"
@@ -10459,13 +10478,16 @@
                         "Title": {
                           "type": "string"
                         },
-                        "Description": {
-                          "type": "string"
-                        },
                         "Start": {
                           "type": "string"
                         },
                         "Ends": {
+                          "type": "string"
+                        },
+                        "artists": {
+                          "type": "string"
+                        },
+                        "Description": {
                           "type": "string"
                         },
                         "createdAt": {
@@ -10475,7 +10497,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.334Z",
+                          "default": "2026-03-11T15:15:46.577Z",
                           "type": "string"
                         },
                         "episodes": {
@@ -10517,7 +10539,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.266Z",
+                                "default": "2026-03-11T15:15:46.523Z",
                                 "type": "string"
                               },
                               "showId": {},
@@ -10549,7 +10571,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.273Z",
+                                    "default": "2026-03-11T15:15:46.525Z",
                                     "type": "string"
                                   },
                                   "episode_id": {},
@@ -10613,7 +10635,7 @@
                                           "type": "string"
                                         },
                                         "publishedAt": {
-                                          "default": "2026-03-11T14:53:38.276Z",
+                                          "default": "2026-03-11T15:15:46.527Z",
                                           "type": "string"
                                         },
                                         "track_id": {}
@@ -10703,7 +10725,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.280Z",
+                                        "default": "2026-03-11T15:15:46.531Z",
                                         "type": "string"
                                       },
                                       "related": {}
@@ -10772,7 +10794,7 @@
                                       "type": "string"
                                     },
                                     "publishedAt": {
-                                      "default": "2026-03-11T14:53:38.282Z",
+                                      "default": "2026-03-11T15:15:46.532Z",
                                       "type": "string"
                                     }
                                   },
@@ -10853,7 +10875,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.280Z",
+                                    "default": "2026-03-11T15:15:46.531Z",
                                     "type": "string"
                                   },
                                   "related": {}
@@ -10950,7 +10972,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.280Z",
+                              "default": "2026-03-11T15:15:46.531Z",
                               "type": "string"
                             },
                             "related": {}
@@ -10999,7 +11021,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.284Z",
+                                "default": "2026-03-11T15:15:46.534Z",
                                 "type": "string"
                               }
                             },
@@ -11016,7 +11038,6 @@
                         "documentId",
                         "id",
                         "Title",
-                        "Description",
                         "publishedAt"
                       ],
                       "additionalProperties": false
@@ -11062,17 +11083,20 @@
                       "Title": {
                         "type": "string"
                       },
-                      "Description": {
-                        "type": "string"
-                      },
                       "Start": {
                         "type": "string"
                       },
                       "Ends": {
                         "type": "string"
                       },
+                      "artists": {
+                        "type": "string"
+                      },
+                      "Description": {
+                        "type": "string"
+                      },
                       "publishedAt": {
-                        "default": "2026-03-11T14:53:38.333Z",
+                        "default": "2026-03-11T15:15:46.576Z",
                         "type": "string"
                       },
                       "episodes": {
@@ -11095,7 +11119,6 @@
                     },
                     "required": [
                       "Title",
-                      "Description",
                       "publishedAt"
                     ],
                     "additionalProperties": false
@@ -11138,9 +11161,10 @@
                 "type": "string",
                 "enum": [
                   "Title",
-                  "Description",
                   "Start",
                   "Ends",
+                  "artists",
+                  "Description",
                   "createdAt",
                   "updatedAt",
                   "publishedAt"
@@ -11196,9 +11220,10 @@
                 "type": "string",
                 "enum": [
                   "Title",
-                  "Description",
                   "Start",
                   "Ends",
+                  "artists",
+                  "Description",
                   "createdAt",
                   "updatedAt",
                   "publishedAt"
@@ -11219,9 +11244,10 @@
                   "type": "string",
                   "enum": [
                     "Title",
-                    "Description",
                     "Start",
                     "Ends",
+                    "artists",
+                    "Description",
                     "createdAt",
                     "updatedAt",
                     "publishedAt"
@@ -11233,9 +11259,10 @@
                     "type": "string",
                     "enum": [
                       "Title",
-                      "Description",
                       "Start",
                       "Ends",
+                      "artists",
+                      "Description",
                       "createdAt",
                       "updatedAt",
                       "publishedAt"
@@ -11248,9 +11275,10 @@
                     "type": "string",
                     "enum": [
                       "Title",
-                      "Description",
                       "Start",
                       "Ends",
+                      "artists",
+                      "Description",
                       "createdAt",
                       "updatedAt",
                       "publishedAt"
@@ -11272,9 +11300,10 @@
                       "type": "string",
                       "enum": [
                         "Title",
-                        "Description",
                         "Start",
                         "Ends",
+                        "artists",
+                        "Description",
                         "createdAt",
                         "updatedAt",
                         "publishedAt"
@@ -11338,13 +11367,16 @@
                         "Title": {
                           "type": "string"
                         },
-                        "Description": {
-                          "type": "string"
-                        },
                         "Start": {
                           "type": "string"
                         },
                         "Ends": {
+                          "type": "string"
+                        },
+                        "artists": {
+                          "type": "string"
+                        },
+                        "Description": {
                           "type": "string"
                         },
                         "createdAt": {
@@ -11354,7 +11386,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.330Z",
+                          "default": "2026-03-11T15:15:46.574Z",
                           "type": "string"
                         },
                         "episodes": {
@@ -11396,7 +11428,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.266Z",
+                                "default": "2026-03-11T15:15:46.523Z",
                                 "type": "string"
                               },
                               "showId": {},
@@ -11428,7 +11460,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.273Z",
+                                    "default": "2026-03-11T15:15:46.525Z",
                                     "type": "string"
                                   },
                                   "episode_id": {},
@@ -11492,7 +11524,7 @@
                                           "type": "string"
                                         },
                                         "publishedAt": {
-                                          "default": "2026-03-11T14:53:38.276Z",
+                                          "default": "2026-03-11T15:15:46.527Z",
                                           "type": "string"
                                         },
                                         "track_id": {}
@@ -11582,7 +11614,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.280Z",
+                                        "default": "2026-03-11T15:15:46.531Z",
                                         "type": "string"
                                       },
                                       "related": {}
@@ -11651,7 +11683,7 @@
                                       "type": "string"
                                     },
                                     "publishedAt": {
-                                      "default": "2026-03-11T14:53:38.282Z",
+                                      "default": "2026-03-11T15:15:46.532Z",
                                       "type": "string"
                                     }
                                   },
@@ -11732,7 +11764,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.280Z",
+                                    "default": "2026-03-11T15:15:46.531Z",
                                     "type": "string"
                                   },
                                   "related": {}
@@ -11829,7 +11861,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.280Z",
+                              "default": "2026-03-11T15:15:46.531Z",
                               "type": "string"
                             },
                             "related": {}
@@ -11878,7 +11910,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.284Z",
+                                "default": "2026-03-11T15:15:46.534Z",
                                 "type": "string"
                               }
                             },
@@ -11895,7 +11927,6 @@
                         "documentId",
                         "id",
                         "Title",
-                        "Description",
                         "publishedAt"
                       ],
                       "additionalProperties": false
@@ -11955,9 +11986,10 @@
                 "type": "string",
                 "enum": [
                   "Title",
-                  "Description",
                   "Start",
                   "Ends",
+                  "artists",
+                  "Description",
                   "createdAt",
                   "updatedAt",
                   "publishedAt"
@@ -12047,13 +12079,16 @@
                         "Title": {
                           "type": "string"
                         },
-                        "Description": {
-                          "type": "string"
-                        },
                         "Start": {
                           "type": "string"
                         },
                         "Ends": {
+                          "type": "string"
+                        },
+                        "artists": {
+                          "type": "string"
+                        },
+                        "Description": {
                           "type": "string"
                         },
                         "createdAt": {
@@ -12063,7 +12098,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.337Z",
+                          "default": "2026-03-11T15:15:46.580Z",
                           "type": "string"
                         },
                         "episodes": {
@@ -12105,7 +12140,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.266Z",
+                                "default": "2026-03-11T15:15:46.523Z",
                                 "type": "string"
                               },
                               "showId": {},
@@ -12137,7 +12172,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.273Z",
+                                    "default": "2026-03-11T15:15:46.525Z",
                                     "type": "string"
                                   },
                                   "episode_id": {},
@@ -12201,7 +12236,7 @@
                                           "type": "string"
                                         },
                                         "publishedAt": {
-                                          "default": "2026-03-11T14:53:38.276Z",
+                                          "default": "2026-03-11T15:15:46.527Z",
                                           "type": "string"
                                         },
                                         "track_id": {}
@@ -12291,7 +12326,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.280Z",
+                                        "default": "2026-03-11T15:15:46.531Z",
                                         "type": "string"
                                       },
                                       "related": {}
@@ -12360,7 +12395,7 @@
                                       "type": "string"
                                     },
                                     "publishedAt": {
-                                      "default": "2026-03-11T14:53:38.282Z",
+                                      "default": "2026-03-11T15:15:46.532Z",
                                       "type": "string"
                                     }
                                   },
@@ -12441,7 +12476,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.280Z",
+                                    "default": "2026-03-11T15:15:46.531Z",
                                     "type": "string"
                                   },
                                   "related": {}
@@ -12538,7 +12573,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.280Z",
+                              "default": "2026-03-11T15:15:46.531Z",
                               "type": "string"
                             },
                             "related": {}
@@ -12587,7 +12622,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.284Z",
+                                "default": "2026-03-11T15:15:46.534Z",
                                 "type": "string"
                               }
                             },
@@ -12604,7 +12639,6 @@
                         "documentId",
                         "id",
                         "Title",
-                        "Description",
                         "publishedAt"
                       ],
                       "additionalProperties": false
@@ -12650,17 +12684,20 @@
                       "Title": {
                         "type": "string"
                       },
-                      "Description": {
-                        "type": "string"
-                      },
                       "Start": {
                         "type": "string"
                       },
                       "Ends": {
                         "type": "string"
                       },
+                      "artists": {
+                        "type": "string"
+                      },
+                      "Description": {
+                        "type": "string"
+                      },
                       "publishedAt": {
-                        "default": "2026-03-11T14:53:38.336Z",
+                        "default": "2026-03-11T15:15:46.579Z",
                         "type": "string"
                       },
                       "episodes": {
@@ -12719,9 +12756,10 @@
                 "type": "string",
                 "enum": [
                   "Title",
-                  "Description",
                   "Start",
                   "Ends",
+                  "artists",
+                  "Description",
                   "createdAt",
                   "updatedAt",
                   "publishedAt"
@@ -12777,9 +12815,10 @@
                 "type": "string",
                 "enum": [
                   "Title",
-                  "Description",
                   "Start",
                   "Ends",
+                  "artists",
+                  "Description",
                   "createdAt",
                   "updatedAt",
                   "publishedAt"
@@ -12834,13 +12873,16 @@
                         "Title": {
                           "type": "string"
                         },
-                        "Description": {
-                          "type": "string"
-                        },
                         "Start": {
                           "type": "string"
                         },
                         "Ends": {
+                          "type": "string"
+                        },
+                        "artists": {
+                          "type": "string"
+                        },
+                        "Description": {
                           "type": "string"
                         },
                         "createdAt": {
@@ -12850,7 +12892,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.339Z",
+                          "default": "2026-03-11T15:15:46.582Z",
                           "type": "string"
                         },
                         "episodes": {
@@ -12892,7 +12934,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.266Z",
+                                "default": "2026-03-11T15:15:46.523Z",
                                 "type": "string"
                               },
                               "showId": {},
@@ -12924,7 +12966,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.273Z",
+                                    "default": "2026-03-11T15:15:46.525Z",
                                     "type": "string"
                                   },
                                   "episode_id": {},
@@ -12988,7 +13030,7 @@
                                           "type": "string"
                                         },
                                         "publishedAt": {
-                                          "default": "2026-03-11T14:53:38.276Z",
+                                          "default": "2026-03-11T15:15:46.527Z",
                                           "type": "string"
                                         },
                                         "track_id": {}
@@ -13078,7 +13120,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.280Z",
+                                        "default": "2026-03-11T15:15:46.531Z",
                                         "type": "string"
                                       },
                                       "related": {}
@@ -13147,7 +13189,7 @@
                                       "type": "string"
                                     },
                                     "publishedAt": {
-                                      "default": "2026-03-11T14:53:38.282Z",
+                                      "default": "2026-03-11T15:15:46.532Z",
                                       "type": "string"
                                     }
                                   },
@@ -13228,7 +13270,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.280Z",
+                                    "default": "2026-03-11T15:15:46.531Z",
                                     "type": "string"
                                   },
                                   "related": {}
@@ -13325,7 +13367,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.280Z",
+                              "default": "2026-03-11T15:15:46.531Z",
                               "type": "string"
                             },
                             "related": {}
@@ -13374,7 +13416,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.284Z",
+                                "default": "2026-03-11T15:15:46.534Z",
                                 "type": "string"
                               }
                             },
@@ -13391,7 +13433,6 @@
                         "documentId",
                         "id",
                         "Title",
-                        "Description",
                         "publishedAt"
                       ],
                       "additionalProperties": false
@@ -13758,7 +13799,7 @@
                             "type": "string"
                           },
                           "publishedAt": {
-                            "default": "2026-03-11T14:53:38.349Z",
+                            "default": "2026-03-11T15:15:46.590Z",
                             "type": "string"
                           },
                           "user_id": {
@@ -13838,7 +13879,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.231Z",
+                                "default": "2026-03-11T15:15:46.479Z",
                                 "type": "string"
                               },
                               "role": {
@@ -13875,7 +13916,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.235Z",
+                                    "default": "2026-03-11T15:15:46.485Z",
                                     "type": "string"
                                   },
                                   "permissions": {
@@ -13908,7 +13949,7 @@
                                           "type": "string"
                                         },
                                         "publishedAt": {
-                                          "default": "2026-03-11T14:53:38.236Z",
+                                          "default": "2026-03-11T15:15:46.488Z",
                                           "type": "string"
                                         },
                                         "role": {}
@@ -14128,7 +14169,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.356Z",
+                          "default": "2026-03-11T15:15:46.596Z",
                           "type": "string"
                         },
                         "user_id": {
@@ -14208,7 +14249,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.231Z",
+                              "default": "2026-03-11T15:15:46.479Z",
                               "type": "string"
                             },
                             "role": {
@@ -14245,7 +14286,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.235Z",
+                                  "default": "2026-03-11T15:15:46.485Z",
                                   "type": "string"
                                 },
                                 "permissions": {
@@ -14278,7 +14319,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.236Z",
+                                        "default": "2026-03-11T15:15:46.488Z",
                                         "type": "string"
                                       },
                                       "role": {}
@@ -14419,7 +14460,7 @@
                         ]
                       },
                       "publishedAt": {
-                        "default": "2026-03-11T14:53:38.355Z",
+                        "default": "2026-03-11T15:15:46.595Z",
                         "type": "string"
                       },
                       "user_id": {
@@ -14718,7 +14759,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.353Z",
+                          "default": "2026-03-11T15:15:46.593Z",
                           "type": "string"
                         },
                         "user_id": {
@@ -14798,7 +14839,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.231Z",
+                              "default": "2026-03-11T15:15:46.479Z",
                               "type": "string"
                             },
                             "role": {
@@ -14835,7 +14876,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.235Z",
+                                  "default": "2026-03-11T15:15:46.485Z",
                                   "type": "string"
                                 },
                                 "permissions": {
@@ -14868,7 +14909,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.236Z",
+                                        "default": "2026-03-11T15:15:46.488Z",
                                         "type": "string"
                                       },
                                       "role": {}
@@ -15098,7 +15139,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.360Z",
+                          "default": "2026-03-11T15:15:46.600Z",
                           "type": "string"
                         },
                         "user_id": {
@@ -15178,7 +15219,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.231Z",
+                              "default": "2026-03-11T15:15:46.479Z",
                               "type": "string"
                             },
                             "role": {
@@ -15215,7 +15256,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.235Z",
+                                  "default": "2026-03-11T15:15:46.485Z",
                                   "type": "string"
                                 },
                                 "permissions": {
@@ -15248,7 +15289,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.236Z",
+                                        "default": "2026-03-11T15:15:46.488Z",
                                         "type": "string"
                                       },
                                       "role": {}
@@ -15389,7 +15430,7 @@
                         ]
                       },
                       "publishedAt": {
-                        "default": "2026-03-11T14:53:38.358Z",
+                        "default": "2026-03-11T15:15:46.598Z",
                         "type": "string"
                       },
                       "user_id": {
@@ -15579,7 +15620,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.362Z",
+                          "default": "2026-03-11T15:15:46.604Z",
                           "type": "string"
                         },
                         "user_id": {
@@ -15659,7 +15700,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.231Z",
+                              "default": "2026-03-11T15:15:46.479Z",
                               "type": "string"
                             },
                             "role": {
@@ -15696,7 +15737,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.235Z",
+                                  "default": "2026-03-11T15:15:46.485Z",
                                   "type": "string"
                                 },
                                 "permissions": {
@@ -15729,7 +15770,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.236Z",
+                                        "default": "2026-03-11T15:15:46.488Z",
                                         "type": "string"
                                       },
                                       "role": {}
@@ -16076,7 +16117,7 @@
                             "type": "string"
                           },
                           "publishedAt": {
-                            "default": "2026-03-11T14:53:38.370Z",
+                            "default": "2026-03-11T15:15:46.608Z",
                             "type": "string"
                           }
                         },
@@ -16206,7 +16247,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.373Z",
+                          "default": "2026-03-11T15:15:46.611Z",
                           "type": "string"
                         }
                       },
@@ -16259,7 +16300,7 @@
                         "type": "string"
                       },
                       "publishedAt": {
-                        "default": "2026-03-11T14:53:44.450Z",
+                        "default": "2026-03-11T15:15:49.467Z",
                         "type": "string"
                       }
                     },
@@ -16473,7 +16514,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.371Z",
+                          "default": "2026-03-11T15:15:46.609Z",
                           "type": "string"
                         }
                       },
@@ -16613,7 +16654,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.375Z",
+                          "default": "2026-03-11T15:15:46.612Z",
                           "type": "string"
                         }
                       },
@@ -16666,7 +16707,7 @@
                         "type": "string"
                       },
                       "publishedAt": {
-                        "default": "2026-03-11T14:53:38.374Z",
+                        "default": "2026-03-11T15:15:46.611Z",
                         "type": "string"
                       }
                     },
@@ -16802,7 +16843,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.376Z",
+                          "default": "2026-03-11T15:15:46.613Z",
                           "type": "string"
                         }
                       },
@@ -17110,7 +17151,7 @@
                             "type": "string"
                           },
                           "publishedAt": {
-                            "default": "2026-03-11T14:53:38.379Z",
+                            "default": "2026-03-11T15:15:46.616Z",
                             "type": "string"
                           },
                           "episode_id": {
@@ -17150,7 +17191,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.266Z",
+                                "default": "2026-03-11T15:15:46.523Z",
                                 "type": "string"
                               },
                               "showId": {},
@@ -17182,7 +17223,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.273Z",
+                                    "default": "2026-03-11T15:15:46.525Z",
                                     "type": "string"
                                   },
                                   "episode_id": {},
@@ -17246,7 +17287,7 @@
                                           "type": "string"
                                         },
                                         "publishedAt": {
-                                          "default": "2026-03-11T14:53:38.276Z",
+                                          "default": "2026-03-11T15:15:46.527Z",
                                           "type": "string"
                                         },
                                         "track_id": {}
@@ -17336,7 +17377,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.280Z",
+                                        "default": "2026-03-11T15:15:46.531Z",
                                         "type": "string"
                                       },
                                       "related": {}
@@ -17405,7 +17446,7 @@
                                       "type": "string"
                                     },
                                     "publishedAt": {
-                                      "default": "2026-03-11T14:53:38.282Z",
+                                      "default": "2026-03-11T15:15:46.532Z",
                                       "type": "string"
                                     }
                                   },
@@ -17486,7 +17527,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.280Z",
+                                    "default": "2026-03-11T15:15:46.531Z",
                                     "type": "string"
                                   },
                                   "related": {}
@@ -17574,7 +17615,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.276Z",
+                                  "default": "2026-03-11T15:15:46.527Z",
                                   "type": "string"
                                 },
                                 "track_id": {}
@@ -17664,7 +17705,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.280Z",
+                                "default": "2026-03-11T15:15:46.531Z",
                                 "type": "string"
                               },
                               "related": {}
@@ -17819,7 +17860,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.383Z",
+                          "default": "2026-03-11T15:15:46.623Z",
                           "type": "string"
                         },
                         "episode_id": {
@@ -17859,7 +17900,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.266Z",
+                              "default": "2026-03-11T15:15:46.523Z",
                               "type": "string"
                             },
                             "showId": {},
@@ -17891,7 +17932,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.273Z",
+                                  "default": "2026-03-11T15:15:46.525Z",
                                   "type": "string"
                                 },
                                 "episode_id": {},
@@ -17955,7 +17996,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.276Z",
+                                        "default": "2026-03-11T15:15:46.527Z",
                                         "type": "string"
                                       },
                                       "track_id": {}
@@ -18045,7 +18086,7 @@
                                       "type": "string"
                                     },
                                     "publishedAt": {
-                                      "default": "2026-03-11T14:53:38.280Z",
+                                      "default": "2026-03-11T15:15:46.531Z",
                                       "type": "string"
                                     },
                                     "related": {}
@@ -18114,7 +18155,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.282Z",
+                                    "default": "2026-03-11T15:15:46.532Z",
                                     "type": "string"
                                   }
                                 },
@@ -18195,7 +18236,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.280Z",
+                                  "default": "2026-03-11T15:15:46.531Z",
                                   "type": "string"
                                 },
                                 "related": {}
@@ -18283,7 +18324,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.276Z",
+                                "default": "2026-03-11T15:15:46.527Z",
                                 "type": "string"
                               },
                               "track_id": {}
@@ -18373,7 +18414,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.280Z",
+                              "default": "2026-03-11T15:15:46.531Z",
                               "type": "string"
                             },
                             "related": {}
@@ -18443,7 +18484,7 @@
                         "type": "string"
                       },
                       "publishedAt": {
-                        "default": "2026-03-11T14:53:38.383Z",
+                        "default": "2026-03-11T15:15:46.622Z",
                         "type": "string"
                       },
                       "episode_id": {
@@ -18680,7 +18721,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.381Z",
+                          "default": "2026-03-11T15:15:46.618Z",
                           "type": "string"
                         },
                         "episode_id": {
@@ -18720,7 +18761,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.266Z",
+                              "default": "2026-03-11T15:15:46.523Z",
                               "type": "string"
                             },
                             "showId": {},
@@ -18752,7 +18793,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.273Z",
+                                  "default": "2026-03-11T15:15:46.525Z",
                                   "type": "string"
                                 },
                                 "episode_id": {},
@@ -18816,7 +18857,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.276Z",
+                                        "default": "2026-03-11T15:15:46.527Z",
                                         "type": "string"
                                       },
                                       "track_id": {}
@@ -18906,7 +18947,7 @@
                                       "type": "string"
                                     },
                                     "publishedAt": {
-                                      "default": "2026-03-11T14:53:38.280Z",
+                                      "default": "2026-03-11T15:15:46.531Z",
                                       "type": "string"
                                     },
                                     "related": {}
@@ -18975,7 +19016,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.282Z",
+                                    "default": "2026-03-11T15:15:46.532Z",
                                     "type": "string"
                                   }
                                 },
@@ -19056,7 +19097,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.280Z",
+                                  "default": "2026-03-11T15:15:46.531Z",
                                   "type": "string"
                                 },
                                 "related": {}
@@ -19144,7 +19185,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.276Z",
+                                "default": "2026-03-11T15:15:46.527Z",
                                 "type": "string"
                               },
                               "track_id": {}
@@ -19234,7 +19275,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.280Z",
+                              "default": "2026-03-11T15:15:46.531Z",
                               "type": "string"
                             },
                             "related": {}
@@ -19399,7 +19440,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.389Z",
+                          "default": "2026-03-11T15:15:46.625Z",
                           "type": "string"
                         },
                         "episode_id": {
@@ -19439,7 +19480,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.266Z",
+                              "default": "2026-03-11T15:15:46.523Z",
                               "type": "string"
                             },
                             "showId": {},
@@ -19471,7 +19512,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.273Z",
+                                  "default": "2026-03-11T15:15:46.525Z",
                                   "type": "string"
                                 },
                                 "episode_id": {},
@@ -19535,7 +19576,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.276Z",
+                                        "default": "2026-03-11T15:15:46.527Z",
                                         "type": "string"
                                       },
                                       "track_id": {}
@@ -19625,7 +19666,7 @@
                                       "type": "string"
                                     },
                                     "publishedAt": {
-                                      "default": "2026-03-11T14:53:38.280Z",
+                                      "default": "2026-03-11T15:15:46.531Z",
                                       "type": "string"
                                     },
                                     "related": {}
@@ -19694,7 +19735,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.282Z",
+                                    "default": "2026-03-11T15:15:46.532Z",
                                     "type": "string"
                                   }
                                 },
@@ -19775,7 +19816,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.280Z",
+                                  "default": "2026-03-11T15:15:46.531Z",
                                   "type": "string"
                                 },
                                 "related": {}
@@ -19863,7 +19904,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.276Z",
+                                "default": "2026-03-11T15:15:46.527Z",
                                 "type": "string"
                               },
                               "track_id": {}
@@ -19953,7 +19994,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.280Z",
+                              "default": "2026-03-11T15:15:46.531Z",
                               "type": "string"
                             },
                             "related": {}
@@ -20023,7 +20064,7 @@
                         "type": "string"
                       },
                       "publishedAt": {
-                        "default": "2026-03-11T14:53:38.388Z",
+                        "default": "2026-03-11T15:15:46.624Z",
                         "type": "string"
                       },
                       "episode_id": {
@@ -20181,7 +20222,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.391Z",
+                          "default": "2026-03-11T15:15:46.626Z",
                           "type": "string"
                         },
                         "episode_id": {
@@ -20221,7 +20262,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.266Z",
+                              "default": "2026-03-11T15:15:46.523Z",
                               "type": "string"
                             },
                             "showId": {},
@@ -20253,7 +20294,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.273Z",
+                                  "default": "2026-03-11T15:15:46.525Z",
                                   "type": "string"
                                 },
                                 "episode_id": {},
@@ -20317,7 +20358,7 @@
                                         "type": "string"
                                       },
                                       "publishedAt": {
-                                        "default": "2026-03-11T14:53:38.276Z",
+                                        "default": "2026-03-11T15:15:46.527Z",
                                         "type": "string"
                                       },
                                       "track_id": {}
@@ -20407,7 +20448,7 @@
                                       "type": "string"
                                     },
                                     "publishedAt": {
-                                      "default": "2026-03-11T14:53:38.280Z",
+                                      "default": "2026-03-11T15:15:46.531Z",
                                       "type": "string"
                                     },
                                     "related": {}
@@ -20476,7 +20517,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.282Z",
+                                    "default": "2026-03-11T15:15:46.532Z",
                                     "type": "string"
                                   }
                                 },
@@ -20557,7 +20598,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.280Z",
+                                  "default": "2026-03-11T15:15:46.531Z",
                                   "type": "string"
                                 },
                                 "related": {}
@@ -20645,7 +20686,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.276Z",
+                                "default": "2026-03-11T15:15:46.527Z",
                                 "type": "string"
                               },
                               "track_id": {}
@@ -20735,7 +20776,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.280Z",
+                              "default": "2026-03-11T15:15:46.531Z",
                               "type": "string"
                             },
                             "related": {}
@@ -21134,7 +21175,7 @@
                             "type": "string"
                           },
                           "publishedAt": {
-                            "default": "2026-03-11T14:53:38.396Z",
+                            "default": "2026-03-11T15:15:46.631Z",
                             "type": "string"
                           },
                           "track_id": {
@@ -21165,7 +21206,7 @@
                                 "type": "string"
                               },
                               "publishedAt": {
-                                "default": "2026-03-11T14:53:38.273Z",
+                                "default": "2026-03-11T15:15:46.525Z",
                                 "type": "string"
                               },
                               "episode_id": {},
@@ -21229,7 +21270,7 @@
                                       "type": "string"
                                     },
                                     "publishedAt": {
-                                      "default": "2026-03-11T14:53:38.276Z",
+                                      "default": "2026-03-11T15:15:46.527Z",
                                       "type": "string"
                                     },
                                     "track_id": {}
@@ -21319,7 +21360,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.280Z",
+                                    "default": "2026-03-11T15:15:46.531Z",
                                     "type": "string"
                                   },
                                   "related": {}
@@ -21525,7 +21566,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.406Z",
+                          "default": "2026-03-11T15:15:46.640Z",
                           "type": "string"
                         },
                         "track_id": {
@@ -21556,7 +21597,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.273Z",
+                              "default": "2026-03-11T15:15:46.525Z",
                               "type": "string"
                             },
                             "episode_id": {},
@@ -21620,7 +21661,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.276Z",
+                                    "default": "2026-03-11T15:15:46.527Z",
                                     "type": "string"
                                   },
                                   "track_id": {}
@@ -21710,7 +21751,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.280Z",
+                                  "default": "2026-03-11T15:15:46.531Z",
                                   "type": "string"
                                 },
                                 "related": {}
@@ -21827,7 +21868,7 @@
                         "maximum": 9007199254740991
                       },
                       "publishedAt": {
-                        "default": "2026-03-11T14:53:38.402Z",
+                        "default": "2026-03-11T15:15:46.639Z",
                         "type": "string"
                       },
                       "track_id": {
@@ -22137,7 +22178,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.400Z",
+                          "default": "2026-03-11T15:15:46.634Z",
                           "type": "string"
                         },
                         "track_id": {
@@ -22168,7 +22209,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.273Z",
+                              "default": "2026-03-11T15:15:46.525Z",
                               "type": "string"
                             },
                             "episode_id": {},
@@ -22232,7 +22273,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.276Z",
+                                    "default": "2026-03-11T15:15:46.527Z",
                                     "type": "string"
                                   },
                                   "track_id": {}
@@ -22322,7 +22363,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.280Z",
+                                  "default": "2026-03-11T15:15:46.531Z",
                                   "type": "string"
                                 },
                                 "related": {}
@@ -22538,7 +22579,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.410Z",
+                          "default": "2026-03-11T15:15:46.643Z",
                           "type": "string"
                         },
                         "track_id": {
@@ -22569,7 +22610,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.273Z",
+                              "default": "2026-03-11T15:15:46.525Z",
                               "type": "string"
                             },
                             "episode_id": {},
@@ -22633,7 +22674,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.276Z",
+                                    "default": "2026-03-11T15:15:46.527Z",
                                     "type": "string"
                                   },
                                   "track_id": {}
@@ -22723,7 +22764,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.280Z",
+                                  "default": "2026-03-11T15:15:46.531Z",
                                   "type": "string"
                                 },
                                 "related": {}
@@ -22840,7 +22881,7 @@
                         "maximum": 9007199254740991
                       },
                       "publishedAt": {
-                        "default": "2026-03-11T14:53:38.409Z",
+                        "default": "2026-03-11T15:15:46.642Z",
                         "type": "string"
                       },
                       "track_id": {
@@ -23031,7 +23072,7 @@
                           "type": "string"
                         },
                         "publishedAt": {
-                          "default": "2026-03-11T14:53:38.412Z",
+                          "default": "2026-03-11T15:15:46.645Z",
                           "type": "string"
                         },
                         "track_id": {
@@ -23062,7 +23103,7 @@
                               "type": "string"
                             },
                             "publishedAt": {
-                              "default": "2026-03-11T14:53:38.273Z",
+                              "default": "2026-03-11T15:15:46.525Z",
                               "type": "string"
                             },
                             "episode_id": {},
@@ -23126,7 +23167,7 @@
                                     "type": "string"
                                   },
                                   "publishedAt": {
-                                    "default": "2026-03-11T14:53:38.276Z",
+                                    "default": "2026-03-11T15:15:46.527Z",
                                     "type": "string"
                                   },
                                   "track_id": {}
@@ -23216,7 +23257,7 @@
                                   "type": "string"
                                 },
                                 "publishedAt": {
-                                  "default": "2026-03-11T14:53:38.280Z",
+                                  "default": "2026-03-11T15:15:46.531Z",
                                   "type": "string"
                                 },
                                 "related": {}
