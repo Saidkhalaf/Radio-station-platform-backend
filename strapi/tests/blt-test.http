@@ -1,0 +1,30 @@
+###
+# curl -X POST http://localhost:1337/api/blt/add-tracklist-item -H "Content-Type:
+#application/json" -H "Authorization: bearer YOUR_MODERATOR_TOKEN" -d '{
+# "trackDocumentId":"nlg6hva2m5cvj4s2p07wauo0",
+# "Title":"Test Song",
+# "Artist":"Test Artist",
+# "Album":"Unknown Album",
+# "Player":1,
+# "Source":"Player 1 USB",
+# "Started":"2026-03-12T20:00:00Z",
+# "Stopped":"2026-03-12T20:01:05Z",
+# "PlayTime":65
+# }'
+POST http://localhost:1337/api/blt/add-tracklist-item
+Authorization: bearer 9915919cb77b2c4ad729658b15f3e5495a51bdc711805656bc67154d134d0831f92f99fba23c413cef10bd80ad727acceed64effdaa7561cc7b7413d5e27544a7a35cf471c7ec2b7de14a3b44dc306348b2f6e333b5c464464180d8ef177d03c6e4ccbd72745032923274fb371e9ebbb7cf1a86aa706442de33c9ad650b0874e
+Content-Type: application/json
+
+{
+  "trackDocumentId": "nlg6hva2m5cvj4s2p07wauo0",
+  "Title": "Test Song",
+  "Artist": "Test Artist",
+  "Album": "Unknown Album",
+  "Player": 1,
+  "Source": "Player 1 USB",
+  "Started": "2026-03-12T20:00:00Z",
+  "Stopped": "2026-03-12T20:01:05Z",
+  "PlayTime": 65
+}
+
+###
