@@ -1,9 +1,9 @@
 module.exports = {
-    async addTracklistItem(ctx) {
+    async addTracklistItem(ctx: any) {
         const body = ctx.request.body || {};
 
         const {
-            trackDocumentId,
+            email,
             Title,
             Artist,
             Album,
@@ -15,7 +15,7 @@ module.exports = {
         } = body;
 
         if (
-            !trackDocumentId ||
+            !email ||
             !Title ||
             !Artist ||
             !Album ||
@@ -28,33 +28,25 @@ module.exports = {
             return ctx.badRequest('Missing required fields');
         }
 
-        const parentTrack = await strapi.documents('api::track.track').findOne({
-            documentId: trackDocumentId,
-            populate: ['createdBy'],
+        const moderator = await strapi.db.query('admin::user').findOne({
+            where: { email },
+            select: ['id', 'username', 'email'],
         });
 
-        if (!parentTrack) {
-            return ctx.badRequest('Track not found');
-        }
-
-        const createdById = parentTrack.createdBy?.id;
-
-        if (!createdById) {
-            return ctx.badRequest('Parent track has no createdBy user');
+        if (!moderator) {
+            return ctx.badRequest('Moderator not found');
         }
 
         const existingItems = await strapi.documents('api::tracklist-item.tracklist-item').findMany({
-            filters: {
-                track_id: {
-                    documentId: {
-                        $eq: trackDocumentId,
-                    },
-                },
-            },
+            fields: ['Order'],
             limit: 1000,
         });
 
-        const nextOrder = existingItems.length + 1;
+        const maxOrder = existingItems.reduce((max: number, item: any) => {
+            return Math.max(max, Number(item.Order) || 0);
+        }, 0);
+
+        const nextOrder = maxOrder + 1;
 
         const tracklistItem = await strapi.documents('api::tracklist-item.tracklist-item').create({
             data: {
@@ -67,15 +59,14 @@ module.exports = {
                 Started,
                 Stopped,
                 PlayTime,
-                track_id: trackDocumentId,
-                createdBy: createdById,
+                createdBy: moderator.id,
             },
         });
 
         ctx.body = {
             ok: true,
             order: nextOrder,
-            owner: createdById,
+            owner:  moderator.email,
             tracklistItemDocumentId: tracklistItem.documentId,
         };
     },

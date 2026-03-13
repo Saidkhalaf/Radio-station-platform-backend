@@ -16,7 +16,7 @@ Authorization: bearer 9915919cb77b2c4ad729658b15f3e5495a51bdc711805656bc67154d13
 Content-Type: application/json
 
 {
-  "trackDocumentId": "nlg6hva2m5cvj4s2p07wauo0",
+  "email": "omar.hammad@student.kdg.be",
   "Title": "Test Song",
   "Artist": "Test Artist",
   "Album": "Unknown Album",
