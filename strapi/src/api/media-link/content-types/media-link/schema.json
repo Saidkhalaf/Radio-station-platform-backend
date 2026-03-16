@@ -28,6 +28,12 @@
     },
     "Title": {
       "type": "string"
+    },
+    "episode": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::episode.episode",
+      "inversedBy": "media_links"
     }
   }
 }

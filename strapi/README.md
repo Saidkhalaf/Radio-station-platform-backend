@@ -2,6 +2,29 @@
 
 Strapi comes with a full featured [Command Line Interface](https://docs.strapi.io/dev-docs/cli) (CLI) which lets you scaffold and manage your project in seconds.
 
+## 🔐 Permissions Setup
+
+**Important:** After installing, you need to configure API permissions for roles.
+
+The application uses two main roles:
+- **Authenticated**: Can view shows and episodes (tracklists hidden)
+- **Supporter**: Can view everything including tracklists
+
+### Automatic Setup (Recommended)
+
+Permissions are automatically configured when you start Strapi:
+
+```bash
+npm run develop
+```
+
+Look for this message in the logs:
+```
+✅ Authenticated role permissions configured successfully
+```
+
+---
+
 ### `develop`
 
 Start your Strapi application with autoReload enabled. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-develop)
