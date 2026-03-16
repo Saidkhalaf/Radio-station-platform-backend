@@ -29,7 +29,8 @@
     "media_links": {
       "type": "relation",
       "relation": "oneToMany",
-      "target": "api::media-link.media-link"
+      "target": "api::media-link.media-link",
+      "mappedBy": "episode"
     },
     "Description": {
       "type": "text"
