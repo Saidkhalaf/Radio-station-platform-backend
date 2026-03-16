@@ -23,6 +23,20 @@ Look for this message in the logs:
 ✅ Authenticated role permissions configured successfully
 ```
 
+## Media uploads
+
+This project uses Strapi's local upload provider in development, so uploaded files are stored in `strapi/public/uploads`.
+
+The database only stores paths such as `/uploads/example.jpg`. Because the team shares a remote database, every developer also needs the matching files in `strapi/public/uploads` or existing image records will appear broken.
+
+If someone cannot see existing photos after pulling the project:
+
+1. Pull the latest files from `strapi/public/uploads`.
+2. Make sure the folder exists locally before starting Strapi.
+3. Restart Strapi after syncing the files.
+
+For a longer-term fix, move media storage to a shared provider like S3 or Cloudinary instead of local disk.
+
 ---
 
 ### `develop`

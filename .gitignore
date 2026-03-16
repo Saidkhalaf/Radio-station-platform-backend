@@ -34,7 +34,8 @@ strapi/.strapi/
 strapi/.strapi-updater.json
 strapi/.strapi-cloud.json
 strapi/license.txt
-strapi/public/uploads/
+# Keep uploaded media in the repo because the team shares a remote database
+# but uses Strapi's local upload provider during development.
 strapi/.cache/
 strapi/dist/
 strapi/build/
