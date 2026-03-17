@@ -147,6 +147,22 @@ Important:
 * If you use `Enabled = On-Air`, you do not need a custom enabled filter
 * `Message` should still be set to `Custom`
 
+## 2b) Optional Custom Enabled Filter
+
+If you prefer to run the trigger in `Custom` mode instead of built-in `On-Air` mode, use this filter:
+
+```clojure
+(and playing? on-air?)
+```
+
+In that alternative setup:
+
+* `Enabled = Custom`
+* `Enabled Filter = (and playing? on-air?)`
+* `Message = Custom`
+
+This is an alternative configuration path. Do not mix it with `Enabled = On-Air` in the same trigger.
+
 ## 3) Activation Expression
 
 Paste this into the trigger `Activation Expression`:
