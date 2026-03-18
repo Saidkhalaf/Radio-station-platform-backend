@@ -1,20 +1,23 @@
 import path from 'path';
 import type { Core } from '@strapi/strapi';
 
-console.log('--- ENV CHECK START ---');
-console.log('NODE_ENV:', process.env.NODE_ENV);
 
-console.log('DATABASE_CLIENT:', process.env.DATABASE_CLIENT);
-console.log('DATABASE_HOST:', process.env.DATABASE_HOST);
-console.log('DATABASE_PORT:', process.env.DATABASE_PORT);
-console.log('DATABASE_NAME:', process.env.DATABASE_NAME);
-console.log('DATABASE_USERNAME:', process.env.DATABASE_USERNAME);
-console.log('DATABASE_PASSWORD exists:', !!process.env.DATABASE_PASSWORD);
-console.log('DATABASE_SSL:', process.env.DATABASE_SSL);
-
-console.log('--- ENV CHECK END ---');
 
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database => {
+
+    console.log('--- ENV CHECK START ---');
+    console.log('NODE_ENV:', env('NODE_ENV', 'development'));
+    console.log('DATABASE_CLIENT:', env('DATABASE_CLIENT', 'undefined'));
+    console.log('DATABASE_HOST:', env('DATABASE_HOST', 'undefined'));
+    console.log('DATABASE_PORT:', env('DATABASE_PORT', 'undefined'));
+    console.log('DATABASE_NAME:', env('DATABASE_NAME', 'undefined'));
+    console.log('DATABASE_USERNAME:', env('DATABASE_USERNAME', 'undefined'));
+    console.log('DATABASE_PASSWORD exists:', !!env('DATABASE_PASSWORD'));
+    console.log('DATABASE_SSL:', env('DATABASE_SSL', 'undefined'));
+    console.log('--- ENV CHECK END ---');
+
+    console.log('--- ENV CHECK END ---');
+
     const isProduction = env('NODE_ENV', 'development') === 'production';
 
     const hasPostgresEnv =
