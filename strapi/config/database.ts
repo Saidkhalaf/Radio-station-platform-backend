@@ -1,31 +1,15 @@
 import path from 'path';
-import type {Core} from '@strapi/strapi';
+import type { Core } from '@strapi/strapi';
 
-
-const config = ({env}: Core.Config.Shared.ConfigParams): Core.Config.Database => {
-
-    console.log('--- ENV CHECK START ---');
-    console.log('NODE_ENV:', env('NODE_ENV', 'development'));
-    console.log('DATABASE_CLIENT:', env('DATABASE_CLIENT', 'undefined'));
-    console.log('DATABASE_HOST:', env('DATABASE_HOST', 'undefined'));
-    console.log('DATABASE_PORT:', env('DATABASE_PORT', 'undefined'));
-    console.log('DATABASE_NAME:', env('DATABASE_NAME', 'undefined'));
-    console.log('DATABASE_USERNAME:', env('DATABASE_USERNAME', 'undefined'));
-    console.log('DATABASE_PASSWORD exists:', !!env('DATABASE_PASSWORD'));
-    console.log('DATABASE_SSL:', env('DATABASE_SSL', 'undefined'));
-    console.log('--- ENV CHECK END ---');
-
-    console.log('--- ENV CHECK END ---');
-
-    const isProduction = env('NODE_ENV', 'development') === 'production';
-
+const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database => {
     const hasPostgresEnv =
         Boolean(env('DATABASE_URL')) ||
         (Boolean(env('DATABASE_HOST')) &&
             Boolean(env('DATABASE_NAME')) &&
-            Boolean(env('DATABASE_USERNAME')));
+            Boolean(env('DATABASE_USERNAME')) &&
+            Boolean(env('DATABASE_PASSWORD')));
 
-    if (isProduction || hasPostgresEnv) {
+    if (hasPostgresEnv) {
         return {
             connection: {
                 client: 'postgres',
@@ -65,7 +49,8 @@ const config = ({env}: Core.Config.Shared.ConfigParams): Core.Config.Database =>
             },
         };
     }
-    console.log("REACHED HERE")
+
+    console.log('REACHED HERE');
     return {
         connection: {
             client: 'sqlite',
