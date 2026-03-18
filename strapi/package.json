@@ -4,8 +4,7 @@
   "private": true,
   "description": "A Strapi application",
   "scripts": {
-    "build": "strapi ts:generate-types && strapi build",
-    "console": "strapi console",
+    "build": "pwd && ls -la && cat package.json | grep better-sqlite3 && strapi ts:generate-types && strapi build",    "console": "strapi console",
     "deploy": "strapi deploy",
     "dev": "strapi develop",
     "develop": "strapi develop",
