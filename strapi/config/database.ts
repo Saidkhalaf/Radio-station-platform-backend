@@ -2,7 +2,15 @@ import path from 'path';
 import type { Core } from '@strapi/strapi';
 
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database => {
-  const client = env('DATABASE_CLIENT', 'postgres');
+  // Prefer Postgres automatically when a DATABASE_URL is provided (e.g., on Strapi Cloud)
+  // Fallback to env-configured client, defaulting to SQLite for local development.
+  const hasDatabaseUrl = Boolean(env('DATABASE_URL'));
+  const nodeEnv = env('NODE_ENV', 'development');
+  // Prefer Postgres when DATABASE_URL is present, else default to Postgres in production,
+  // and SQLite locally unless DATABASE_CLIENT overrides it.
+  const client = hasDatabaseUrl
+    ? 'postgres'
+    : env('DATABASE_CLIENT', nodeEnv === 'production' ? 'postgres' : 'sqlite');
 
   const connections = {
     mysql: {
