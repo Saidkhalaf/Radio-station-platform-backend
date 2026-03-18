@@ -1,9 +1,8 @@
 import path from 'path';
-import type { Core } from '@strapi/strapi';
+import type {Core} from '@strapi/strapi';
 
 
-
-const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database => {
+const config = ({env}: Core.Config.Shared.ConfigParams): Core.Config.Database => {
 
     console.log('--- ENV CHECK START ---');
     console.log('NODE_ENV:', env('NODE_ENV', 'development'));
@@ -66,7 +65,7 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database 
             },
         };
     }
-
+    console.log("REACHED HERE")
     return {
         connection: {
             client: 'sqlite',
