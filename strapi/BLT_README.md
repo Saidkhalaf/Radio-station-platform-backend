@@ -177,7 +177,7 @@ Paste this into the trigger `Activation Expression`:
       track {:Title safe-title
              :Artist safe-artist
              :Album safe-album
-             :Player device-number
+             :Playcer device-number
              :Source (build-source device-number)
              :StartedEpoch started-at
              :StartedMs started-ms

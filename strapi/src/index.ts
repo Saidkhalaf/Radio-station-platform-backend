@@ -6,30 +6,53 @@ export default {
   },
 };
 
+type StrapiRole = {
+  id: number;
+  name?: string | null;
+  type?: string | null;
+};
+
+function normalizeRoleValue(value: unknown): string {
+  return String(value ?? '').trim().toLowerCase();
+}
+
+function findRoleBySlug(roles: StrapiRole[], roleSlug: string): StrapiRole | undefined {
+  const normalizedSlug = normalizeRoleValue(roleSlug);
+
+  return roles.find((role) => {
+    const roleName = normalizeRoleValue(role.name);
+    const roleType = normalizeRoleValue(role.type);
+
+    return roleName === normalizedSlug || roleType === normalizedSlug;
+  });
+}
+
 /**
- * Configure permissions for Authenticated and Supporter roles.
+ * Configure permissions for Authenticated, Supporter and Radiohost roles.
  * Authenticated can access public content and media links.
- * Supporter gets the same access plus tracks and tracklist items.
+ * Supporter and Radiohost get the same access plus tracks and tracklist items.
  */
 async function setupRolePermissions(strapi: any) {
   try {
     const roles = await strapi.db.query('plugin::users-permissions.role').findMany({
-      where: {
-        name: {
-          $in: ['Authenticated', 'Supporter'],
-        },
-      },
+      select: ['id', 'name', 'type'],
     });
 
-    const authenticatedRole = roles.find((role: any) => role.name === 'Authenticated');
-    const supporterRole = roles.find((role: any) => role.name === 'Supporter');
+    const authenticatedRole = findRoleBySlug(roles, 'authenticated');
+    const supporterRole = findRoleBySlug(roles, 'supporter');
+    const radiohostRole = findRoleBySlug(roles, 'radiohost');
 
-    if (!authenticatedRole && !supporterRole) {
-      strapi.log.warn('Authenticated/Supporter roles not found, skipping permission setup');
+    if (!authenticatedRole && !supporterRole && !radiohostRole) {
+      strapi.log.warn(
+        'Authenticated/Supporter/Radiohost roles not found, skipping permission setup'
+      );
       return;
     }
 
     const basePermissions = [
+      // Needed by the frontend auth context after login.
+      { action: 'plugin::users-permissions.user.me' },
+      { action: 'plugin::users-permissions.auth.changePassword' },
       { action: 'api::show.show.find' },
       { action: 'api::show.show.findOne' },
       { action: 'api::episode.episode.find' },
@@ -38,6 +61,7 @@ async function setupRolePermissions(strapi: any) {
       { action: 'api::tag.tag.findOne' },
       { action: 'api::media-link.media-link.find' },
       { action: 'api::media-link.media-link.findOne' },
+      { action: 'api::donation.donation.find' },
     ];
 
     const supporterOnlyPermissions = [
@@ -61,9 +85,20 @@ async function setupRolePermissions(strapi: any) {
       );
     }
 
-    strapi.log.info('Authenticated/Supporter role permissions configured successfully');
+    if (radiohostRole) {
+      await setPermissions(
+        strapi,
+        radiohostRole,
+        [...basePermissions, ...supporterOnlyPermissions],
+        true
+      );
+    }
+
+    strapi.log.info(
+      'Authenticated/Supporter/Radiohost role permissions configured successfully'
+    );
   } catch (error) {
-    strapi.log.error('Error setting up Authenticated/Supporter permissions:', error);
+    strapi.log.error('Error setting up Authenticated/Supporter/Radiohost permissions:', error);
   }
 }
 
