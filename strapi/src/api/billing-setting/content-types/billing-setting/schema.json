@@ -1,0 +1,38 @@
+{
+  "kind": "collectionType",
+  "collectionName": "billing_settings",
+  "info": {
+    "singularName": "billing-setting",
+    "pluralName": "billing-settings",
+    "displayName": "Billing Setting"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "subscription_amount": {
+      "type": "decimal",
+      "required": true
+    },
+    "currency": {
+      "type": "string",
+      "default": "eur",
+      "required": true
+    },
+    "billing_interval": {
+      "type": "enumeration",
+      "default": "month",
+      "enum": [
+        "month",
+        "year"
+      ]
+    },
+    "active_stripe_price_id": {
+      "type": "string"
+    },
+    "isActive": {
+      "type": "boolean"
+    }
+  }
+}
