@@ -1,15 +1,14 @@
 import type { Core } from '@strapi/strapi';
 
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin => {
-    const apiUrl = env('API_URL');
-    const apiToken = env('API_TOKEN');
+    const apiUrl = process.env.API_URL || env('API_URL');
+    const apiToken = process.env.API_TOKEN || env('API_TOKEN');
 
-    console.log('--- cloud-cronjob-runner env check ---');
-    console.log('API_URL exists:', !!apiUrl);
-    console.log('API_TOKEN exists:', !!apiToken);
-    console.log('API_URL preview:', apiUrl ? `${apiUrl.substring(0, 40)}...` : 'undefined');
-    console.log('API_TOKEN preview:', apiToken ? `${apiToken.substring(0, 8)}...` : 'undefined');
-    console.log('--------------------------------------');
+    const hasCronConfig = Boolean(apiUrl && apiToken);
+
+    if (!hasCronConfig) {
+        console.warn('[cloud-cronjob-runner] Disabled: API_URL or API_TOKEN is missing.');
+    }
 
     return {
         'users-permissions': {
@@ -20,13 +19,17 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin =>
             },
         },
 
-        'cloud-cronjob-runner': {
-            enabled: true,
-            config: {
-                apiUrl,
-                apiToken,
+        'cloud-cronjob-runner': hasCronConfig
+            ? {
+                enabled: true,
+                config: {
+                    apiUrl,
+                    apiToken,
+                },
+            }
+            : {
+                enabled: false,
             },
-        },
     };
 };
 
