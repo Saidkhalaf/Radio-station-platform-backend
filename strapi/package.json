@@ -17,7 +17,6 @@
     "seed": "node scripts/seed.js"
   },
   "dependencies": {
-    "@strapi/database": "^5.38.0",
     "@strapi/plugin-users-permissions": "5.36.0",
     "@strapi/strapi": "5.36.0",
     "csv-parse": "^6.1.0",
