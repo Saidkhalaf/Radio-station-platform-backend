@@ -1,32 +1,19 @@
-import type {Core} from '@strapi/strapi';
+import type { Core } from '@strapi/strapi';
 
-
-const config = ({env}: Core.Config.Shared.ConfigParams): Core.Config.Database => ({
-
+export default ({ env }: Core.Config.Shared.ConfigParams) => ({
     connection: {
-        client: 'postgres',
+        client: env('DATABASE_CLIENT', 'postgres'),
         connection: {
             connectionString: env('DATABASE_URL', ''),
-            host: env('DATABASE_HOST', '127.0.0.1'),
+            host: env('DATABASE_HOST', 'localhost'),
             port: env.int('DATABASE_PORT', 5432),
             database: env('DATABASE_NAME', 'postgres'),
             user: env('DATABASE_USERNAME', 'postgres'),
-            password: env(
-                'DATABASE_PASSWORD',
-                'your-super-secret-and-long-postgres-password'
-            ),
+            password: env('DATABASE_PASSWORD', 'your-super-secret-and-long-postgres-password'),
             schema: env('DATABASE_SCHEMA', 'strapi'),
             ssl: env.bool('DATABASE_SSL', false)
                 ? {
-                    key: env('DATABASE_SSL_KEY', undefined),
-                    cert: env('DATABASE_SSL_CERT', undefined),
-                    ca: env('DATABASE_SSL_CA', undefined),
-                    capath: env('DATABASE_SSL_CAPATH', undefined),
-                    cipher: env('DATABASE_SSL_CIPHER', undefined),
-                    rejectUnauthorized: env.bool(
-                        'DATABASE_SSL_REJECT_UNAUTHORIZED',
-                        false
-                    ),
+                    rejectUnauthorized: env.bool('DATABASE_SSL_REJECT_UNAUTHORIZED', false),
                 }
                 : false,
         },
@@ -37,5 +24,3 @@ const config = ({env}: Core.Config.Shared.ConfigParams): Core.Config.Database =>
         acquireConnectionTimeout: env.int('DATABASE_CONNECTION_TIMEOUT', 60000),
     },
 });
-
-export default config;
