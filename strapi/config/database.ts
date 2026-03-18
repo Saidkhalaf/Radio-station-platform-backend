@@ -1,6 +1,19 @@
 import path from 'path';
 import type { Core } from '@strapi/strapi';
 
+console.log('--- ENV CHECK START ---');
+console.log('NODE_ENV:', process.env.NODE_ENV);
+
+console.log('DATABASE_CLIENT:', process.env.DATABASE_CLIENT);
+console.log('DATABASE_HOST:', process.env.DATABASE_HOST);
+console.log('DATABASE_PORT:', process.env.DATABASE_PORT);
+console.log('DATABASE_NAME:', process.env.DATABASE_NAME);
+console.log('DATABASE_USERNAME:', process.env.DATABASE_USERNAME);
+console.log('DATABASE_PASSWORD exists:', !!process.env.DATABASE_PASSWORD);
+console.log('DATABASE_SSL:', process.env.DATABASE_SSL);
+
+console.log('--- ENV CHECK END ---');
+
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database => {
     const isProduction = env('NODE_ENV', 'development') === 'production';
 
