@@ -8,6 +8,14 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin =>
             },
         },
     },
+
+    'cloud-cronjob-runner': {
+        enabled: true,
+        config: {
+            apiUrl: env('API_URL'),
+            apiToken: env('API_TOKEN'),
+        },
+    },
 });
 
 export default config;
