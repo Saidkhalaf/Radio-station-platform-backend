@@ -1,7 +1,9 @@
 import type { Core } from '@strapi/strapi';
 
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin => {
-  const isCloudCronEnabled = Boolean(env('CLOUD_CRONJOB_API_TOKEN')) && Boolean(env('CLOUD_CRONJOB_API_URL'));
+  const tokenFromEnv = env('CLOUD_CRONJOB_API_TOKEN');
+  const urlFromEnv = env('CLOUD_CRONJOB_API_URL');
+  const isCloudCronEnabled = Boolean(tokenFromEnv) && Boolean(urlFromEnv);
 
   // Base plugins config
   const plugins: Core.Config.Plugin = {
@@ -14,18 +16,16 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin =>
     },
   };
 
-  // Only add cloud-cronjob-runner to the config when both env vars are present.
-  // This avoids the plugin's validator from running at all during Cloud builds
-  // when the variables are missing.
-  if (isCloudCronEnabled) {
-    plugins['cloud-cronjob-runner'] = {
-      enabled: true,
-      config: {
-        apiToken: env('CLOUD_CRONJOB_API_TOKEN'),
-        apiUrl: env('CLOUD_CRONJOB_API_URL'),
-      },
-    } as any;
-  }
+  // Always declare cloud-cronjob-runner with safe defaults so its validator passes
+  // even when the plugin is disabled on Cloud builds without env vars.
+  plugins['cloud-cronjob-runner'] = {
+    enabled: isCloudCronEnabled,
+    config: {
+      // Provide non-empty defaults to satisfy required-field validation
+      apiToken: tokenFromEnv || 'DUMMY_TOKEN',
+      apiUrl: urlFromEnv || 'https://example.invalid',
+    },
+  } as any;
 
   return plugins;
 };
