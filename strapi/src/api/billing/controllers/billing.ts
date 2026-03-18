@@ -34,9 +34,14 @@ export default {
 
             ctx.body = { sessionId, url };
         } catch (error) {
-            strapi.log.error(`ERROR MSG: ${error.message}`);
+            const message = (error as any)?.message || 'Unexpected error';
+            strapi.log.error(`ERROR MSG: ${message}`);
 
-            return ctx.unauthorized('Invalid or expired token');
+            if (message.toLowerCase().includes('token')) {
+                return ctx.unauthorized('Invalid or expired token');
+            }
+
+            return ctx.badRequest(message);
         }
     },
 

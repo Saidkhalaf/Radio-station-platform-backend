@@ -64,8 +64,18 @@ async function findStrapiRoleIdByName(roleName: string): Promise<number | null> 
 
 export default () => ({
     async createSupporterCheckoutSession({userId, userEmail, origin}: CreateSessionArgs) {
-        const supporterPriceId = process.env.SUPPORTER_PRICE_ID;
-        if (!supporterPriceId) throw new Error('Missing SUPPORTER_PRICE_ID');
+        let supporterPriceId: string | null = null;
+
+        try {
+            supporterPriceId = await (strapi.service('api::billing-setting.billing-setting') as any).getOrCreateActiveStripePriceId();
+        } catch (error: any) {
+            strapi.log.warn(`Failed to resolve supporter price from billing settings: ${error.message}`);
+            supporterPriceId = process.env.SUPPORTER_PRICE_ID || null;
+        }
+
+        if (!supporterPriceId) {
+            throw new Error('No active supporter Stripe price configured. Update Billing Settings in Strapi.');
+        }
 
         const safeOrigin = process.env.FRONTEND_ORIGIN || 'http://localhost:3000';
 
