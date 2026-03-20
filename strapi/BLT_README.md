@@ -22,7 +22,8 @@ Paste this into **BLT -> Shared Functions**:
 ```clojure
 (import
   '(java.net URL HttpURLConnection)
-  '(java.io OutputStreamWriter BufferedReader InputStreamReader))
+  '(java.io OutputStreamWriter BufferedReader InputStreamReader)
+  '(java.util UUID))
 
 ;; =========================
 ;; GLOBAL VARS (EDIT THESE)
@@ -92,9 +93,19 @@ Paste this into **BLT -> Shared Functions**:
 (defn success-status? [status]
   (and (number? status) (>= status 200) (< status 300)))
 
+(defn generate-session-id []
+  (str (UUID/randomUUID)))
+
+(defn ensure-session-id! []
+  (or (:session-id @locals)
+      (let [sid (generate-session-id)]
+        (swap! locals assoc :session-id sid)
+        sid)))
+
 (defn build-payload [current stopped-at play-seconds]
   (str "{"
        "\"email\":\"" (json-escape BLT_EMAIL) "\","
+       "\"sessionId\":\"" (json-escape (:SessionId current)) "\","
        "\"Title\":\"" (json-escape (:Title current)) "\","
        "\"Artist\":\"" (json-escape (:Artist current)) "\","
        "\"Album\":\"" (json-escape (:Album current)) "\","
@@ -168,12 +179,13 @@ This is an alternative configuration path. Do not mix it with `Enabled = On-Air`
 Paste this into the trigger `Activation Expression`:
 
 ```clojure
-(let [started-at (now-epoch)
+(let [session-id (ensure-session-id!)
+      started-at (now-epoch)
       started-ms (now-ms)
       safe-title (non-blank-or track-title DEFAULT_TITLE)
       safe-artist (non-blank-or track-artist DEFAULT_ARTIST)
       safe-album (non-blank-or track-album DEFAULT_ALBUM)
-      track-key (str device-number "::" safe-title "::" safe-artist "::" started-ms)
+      track-key (str session-id "::" device-number "::" safe-title "::" safe-artist "::" started-ms)
       track {:Title safe-title
              :Artist safe-artist
              :Album safe-album
@@ -181,9 +193,11 @@ Paste this into the trigger `Activation Expression`:
              :Source (build-source device-number)
              :StartedEpoch started-at
              :StartedMs started-ms
-             :Key track-key}]
+             :Key track-key
+             :SessionId session-id}]
 
   (swap! locals assoc :current-track track)
+  (timbre/info "BLT Session ID:" session-id)
   (timbre/info "BLT Track Started:" track))
 ```
 
