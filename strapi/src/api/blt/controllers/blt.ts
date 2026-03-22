@@ -73,7 +73,7 @@ module.exports = {
         if (!track) {
             track = await strapi.documents(TRACK_UID).create({
                 data: {
-                    Title: Started,
+                    Title: moderator.email+"_"+Started,
                     SessionId: sessionId,
                 },
             } as any);
