@@ -1,0 +1,62 @@
+#@host = http://localhost:1337
+@host = https://fortunate-hug-0be6192d14.strapiapp.com
+@token = 1cc3b6ed8e55547d951ab1d6e475c0adefb65612b0e4caa517a43dbbc88d3674756549ddba33d8544caf5ba3d338181fb0b8c9726e3bfc37d93c24749e03195356db7e4b879237e74c83044ef83c6def934f6c41de55292d86853cf49904390ffb737b76b3eddabf3a13f0d75020e0dedf0354be2719661ee9029eed9822a967
+@sessionId = c9a64680-3d4c-4c7c-a27f-4f2c9e96c6a1
+@email = omar.hammad@student.kdg.be
+
+
+### 1️ Add first tracklist item (Order should become 1) and the creation of the tracklist
+POST {{host}}/api/blt/add-tracklist-item
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "sessionId": "{{sessionId}}",
+  "Title": "Blinding Lights",
+  "Artist": "The Weeknd",
+  "Album": "After Hours",
+  "Player": 1,
+  "Source": "Spotify",
+  "Started": "2026-03-22T10:00:00Z",
+  "Stopped": "2026-03-22T10:03:20Z",
+  "PlayTime": 200
+}
+
+
+### 2️ Add second tracklist item (Order should become 2)
+POST {{host}}/api/blt/add-tracklist-item
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "sessionId": "{{sessionId}}",
+  "Title": "Starboy",
+  "Artist": "The Weeknd",
+  "Album": "Starboy",
+  "Player": 1,
+  "Source": "Spotify",
+  "Started": "2026-03-22T10:04:00Z",
+  "Stopped": "2026-03-22T10:07:10Z",
+  "PlayTime": 190
+}
+
+
+### 3️ Add third tracklist item (Order should become 3)
+POST {{host}}/api/blt/add-tracklist-item
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "sessionId": "{{sessionId}}",
+  "Title": "Levitating",
+  "Artist": "Dua Lipa",
+  "Album": "Future Nostalgia",
+  "Player": 2,
+  "Source": "Spotify",
+  "Started": "2026-03-22T10:08:00Z",
+  "Stopped": "2026-03-22T10:11:30Z",
+  "PlayTime": 210
+}
