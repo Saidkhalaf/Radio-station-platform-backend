@@ -1,8 +1,8 @@
-#@host = http://localhost:1337
-@host = https://fortunate-hug-0be6192d14.strapiapp.com
-@token = 1cc3b6ed8e55547d951ab1d6e475c0adefb65612b0e4caa517a43dbbc88d3674756549ddba33d8544caf5ba3d338181fb0b8c9726e3bfc37d93c24749e03195356db7e4b879237e74c83044ef83c6def934f6c41de55292d86853cf49904390ffb737b76b3eddabf3a13f0d75020e0dedf0354be2719661ee9029eed9822a967
-@sessionId = c9a64680-3d4c-4c7c-a27f-4f2c9e96c6a1
-@email = omar.hammad@student.kdg.be
+@host = http://localhost:1337
+#@host = https://fortunate-hug-0be6192d14.strapiapp.com
+@token = a5a25e0419bb8e3dd67b57bb9083422edaeb04167ca5c5dd686e4e600c659a58a32ba414ecccb91fefd13e34598f4b729d66e8ca35e7808b94bae566b485c2e5ecb51bfe867f05ce0fe275bdfb3335a12380b2d2ee7f7ba7a42631ddbdf931df6548cf20a46254888efa0ea80de501a40acdc03afc8b7e5e0bb8a47539b70563
+@sessionId = c9a64680-3d4c-4c7c-a27f-4f2c9e96c6a6
+@email = saif.qudaih@student.kdg.be
 
 
 ### 1️ Add first tracklist item (Order should become 1) and the creation of the tracklist
