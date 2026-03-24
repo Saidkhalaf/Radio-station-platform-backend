@@ -1,7 +1,3 @@
-You're right! The issue is that `@locals` is **per-trigger** in BLT, not global. Each trigger has its own `locals` atom. To share state across all triggers, you need to use `@globals` instead.
-
-Here's the corrected README:
-
 ## BLT -> Strapi Tracklist Integration
 
 This document reflects the working Beat Link Trigger setup that was verified against the local Strapi endpoint and real BLT logs on 2026-03-17.
@@ -18,6 +14,20 @@ Hardware observed during testing:
 
 * Pioneer CDJ-2000 Nexus players
 * Pioneer DJM-900 Nexus mixer
+
+## 0) Windows HTTPS Fix
+
+If you are running BLT on Windows and using HTTPS endpoints:
+
+Set the following environment variable:
+
+Name:
+JAVA_TOOL_OPTIONS
+
+Value:
+-Djdk.tls.client.protocols=TLSv1.2 -Dhttps.protocols=TLSv1.2
+
+Then restart BLT.
 
 ## 1) Shared Functions
 
@@ -152,28 +162,6 @@ The working setup used during testing was:
 
 That means BLT's built-in on-air detection is used to activate and deactivate the trigger.
 
-Important:
-
-* Do not set `Enabled` to `Custom` unless you intentionally want to switch back to a custom enabled filter
-* If you use `Enabled = On-Air`, you do not need a custom enabled filter
-* `Message` should still be set to `Custom`
-
-## 2b) Optional Custom Enabled Filter
-
-If you prefer to run the trigger in `Custom` mode instead of built-in `On-Air` mode, use this filter:
-
-```clojure
-(and playing? on-air?)
-```
-
-In that alternative setup:
-
-* `Enabled = Custom`
-* `Enabled Filter = (and playing? on-air?)`
-* `Message = Custom`
-
-This is an alternative configuration path. Do not mix it with `Enabled = On-Air` in the same trigger.
-
 ## 3) Activation Expression
 
 Paste this into the trigger `Activation Expression`:
@@ -258,8 +246,6 @@ Paste this into the trigger `Deactivation Expression`:
 ## 5) Trigger Setup
 
 Create **one trigger per player**.
-
-**Critical**: This setup uses `@globals` (not `@locals`) for `sessionId`, `last-track-ended-epoch`, and `last-posted-key`. The `@globals` atom is **shared across all triggers**, ensuring all players use the same sessionId.
 
 For **Player 1**:
 
@@ -390,7 +376,7 @@ This is acceptable for the current working version.
 
 If nothing gets created in Strapi:
 
-1. Confirm Strapi is running on `http://localhost:1337`
+1. Confirm Strapi is running
 2. Confirm `STRAPI_TOKEN` is valid
 3. Confirm `BLT_EMAIL` belongs to a real Strapi admin user
 4. Confirm each trigger has:
@@ -409,14 +395,4 @@ If you still see multiple session IDs in the logs:
 * Check if there's a gap > `SESSION_GAP_THRESHOLD_SECONDS` between tracks (this is expected behavior)
 * Restart BLT to clear `@globals` and start fresh if needed
 
-## 11) Notes From The Working Session
-
-These were the main issues fixed during setup:
-
-* `Enabled` had to be `On-Air`, not `Custom`
-* `Message` had to remain `Custom`
-* the earlier custom `WasOnAir false` logic had to be removed
-* the Strapi bearer token had to be valid to avoid `403 Forbidden`
-* `ensure-session-id!` had to be moved from Shared Functions to Activation Expression (because `locals` is not available in Shared Functions)
-* Added `SESSION_GAP_THRESHOLD_SECONDS` to allow automatic session rotation after periods of inactivity
-* **Critical fix**: Changed from `@locals` to `@globals` for sessionId storage - `@locals` is per-trigger, but `@globals` is shared across all triggers, ensuring one global sessionId for all players
+---
