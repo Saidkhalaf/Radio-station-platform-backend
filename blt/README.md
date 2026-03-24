@@ -152,28 +152,6 @@ The working setup used during testing was:
 
 That means BLT's built-in on-air detection is used to activate and deactivate the trigger.
 
-Important:
-
-* Do not set `Enabled` to `Custom` unless you intentionally want to switch back to a custom enabled filter
-* If you use `Enabled = On-Air`, you do not need a custom enabled filter
-* `Message` should still be set to `Custom`
-
-## 2b) Optional Custom Enabled Filter
-
-If you prefer to run the trigger in `Custom` mode instead of built-in `On-Air` mode, use this filter:
-
-```clojure
-(and playing? on-air?)
-```
-
-In that alternative setup:
-
-* `Enabled = Custom`
-* `Enabled Filter = (and playing? on-air?)`
-* `Message = Custom`
-
-This is an alternative configuration path. Do not mix it with `Enabled = On-Air` in the same trigger.
-
 ## 3) Activation Expression
 
 Paste this into the trigger `Activation Expression`:
@@ -267,6 +245,7 @@ The payload contract is:
 ```json
 {
   "email": "moderator@example.com",
+  "sessionId" : "uuid",
   "Title": "Song",
   "Artist": "Artist",
   "Album": "Album",
@@ -353,7 +332,7 @@ This is acceptable for the current working version.
 
 If nothing gets created in Strapi:
 
-1. Confirm Strapi is running on `http://localhost:1337`
+1. Confirm Strapi is running
 2. Confirm `STRAPI_TOKEN` is valid
 3. Confirm `BLT_EMAIL` belongs to a real Strapi admin user
 4. Confirm each trigger has:
@@ -364,6 +343,12 @@ If nothing gets created in Strapi:
    * `BLT Track Started:`
    * `BLT Payload:`
    * `Strapi Response:`
+
+7. Windows (Cloud HTTPS)
+    * `Set this environment variable:`
+    * `Name : JAVA_TOOL_OPTIONS`
+    * `Value: -Djdk.tls.client.protocols=TLSv1.2 -Dhttps.protocols=TLSv1.2`
+    * `Restart BLT.`
 
 If you get `403 Forbidden`, the request reached Strapi but the bearer token or route authorization is wrong.
 
